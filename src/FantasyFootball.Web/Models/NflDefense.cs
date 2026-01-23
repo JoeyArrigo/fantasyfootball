@@ -1,0 +1,14 @@
+namespace FantasyFootball.Web.Models;
+
+public class NflDefense
+{
+    public int Id { get; set; }
+    public NflTeam NflTeam { get; set; }
+
+    public int PointsAllowed { get; set; }
+    public int Sacks { get; set; }
+    public int Interceptions { get; set; }
+    public int FumblesRecovered { get; set; }
+    public int DefensiveTDs { get; set; }
+    public int Safeties { get; set; }
+}

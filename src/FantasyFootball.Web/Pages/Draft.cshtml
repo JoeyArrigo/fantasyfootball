@@ -1,0 +1,35 @@
+@page
+@model FantasyFootball.Web.Pages.DraftModel
+@{
+    ViewData["Title"] = "Draft Room";
+}
+
+<div class="container-fluid mt-3">
+    <h2>Draft Room</h2>
+    <p>Welcome, @Model.CurrentTeam?.UserName!</p>
+
+    @if (!Model.League?.DraftStarted == true)
+    {
+        <div class="alert alert-info">
+            <h4>Waiting for players...</h4>
+            <p>@Model.League?.Teams.Count / 4 teams have joined.</p>
+            <p>The draft will begin when all 4 teams are ready.</p>
+        </div>
+
+        <h5>Teams in League:</h5>
+        <ul>
+            @foreach (var team in Model.League?.Teams ?? [])
+            {
+                <li>@team.UserName (Position @team.DraftPosition)</li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>Draft is in progress! (Full UI coming in Phase 2)</p>
+    }
+
+    <form method="post" asp-page-handler="Logout" class="mt-4">
+        <button type="submit" class="btn btn-outline-secondary">Logout</button>
+    </form>
+</div>

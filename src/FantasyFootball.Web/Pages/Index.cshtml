@@ -1,0 +1,74 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Fantasy Football - Conference Championship";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Fantasy Football Draft</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">NFL Conference Championship Weekend</p>
+
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger">@Model.ErrorMessage</div>
+                    }
+
+                    <ul class="nav nav-tabs mb-3" id="authTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button">Register</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button">Login</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="authTabsContent">
+                        <!-- Register Tab -->
+                        <div class="tab-pane fade show active" id="register" role="tabpanel">
+                            <form method="post" asp-page-handler="Register">
+                                <div class="mb-3">
+                                    <label for="teamName" class="form-label">Team Name</label>
+                                    <input type="text" class="form-control" id="teamName" name="TeamName" required
+                                           placeholder="Enter your team name" maxlength="50">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="registerPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="registerPassword" name="Password" required
+                                           placeholder="Choose a password" minlength="4">
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Create Team & Join Draft</button>
+                            </form>
+                        </div>
+
+                        <!-- Login Tab -->
+                        <div class="tab-pane fade" id="login" role="tabpanel">
+                            <form method="post" asp-page-handler="Login">
+                                <div class="mb-3">
+                                    <label for="loginTeamName" class="form-label">Team Name</label>
+                                    <input type="text" class="form-control" id="loginTeamName" name="TeamName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="loginPassword" name="Password" required>
+                                </div>
+                                <button type="submit" class="btn btn-secondary w-100">Login</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <div class="text-center text-muted small">
+                        <p class="mb-1">4-team snake draft | 7 roster spots</p>
+                        <p class="mb-0">QB, RB, WR, TE, FLEX, K, DST</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
