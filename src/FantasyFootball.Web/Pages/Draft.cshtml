@@ -4,32 +4,258 @@
     ViewData["Title"] = "Draft Room";
 }
 
-<div class="container-fluid mt-3">
-    <h2>Draft Room</h2>
-    <p>Welcome, @Model.CurrentTeam?.UserName!</p>
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col">
+            <h2>Draft Room - @Model.CurrentTeam?.UserName</h2>
+            <span id="draftStatus" class="badge bg-secondary">Waiting...</span>
+            <span id="currentPickInfo" class="ms-2"></span>
+        </div>
+        <div class="col-auto">
+            <form method="post" asp-page-handler="Logout" class="d-inline">
+                <button type="submit" class="btn btn-outline-secondary btn-sm">Logout</button>
+            </form>
+        </div>
+    </div>
 
-    @if (!Model.League?.DraftStarted == true)
-    {
+    <!-- Waiting State -->
+    <div id="waitingState" class="@(Model.League?.DraftStarted == true ? "d-none" : "")">
         <div class="alert alert-info">
             <h4>Waiting for players...</h4>
-            <p>@Model.League?.Teams.Count / 4 teams have joined.</p>
-            <p>The draft will begin when all 4 teams are ready.</p>
+            <p><span id="teamCount">@Model.League?.Teams.Count</span> / 4 teams have joined.</p>
+            <p>The draft will begin automatically when all 4 teams are ready.</p>
         </div>
-
         <h5>Teams in League:</h5>
-        <ul>
+        <ul id="teamList">
             @foreach (var team in Model.League?.Teams ?? [])
             {
-                <li>@team.UserName (Position @team.DraftPosition)</li>
+                <li>@team.UserName</li>
             }
         </ul>
-    }
-    else
-    {
-        <p>Draft is in progress! (Full UI coming in Phase 2)</p>
-    }
+    </div>
 
-    <form method="post" asp-page-handler="Logout" class="mt-4">
-        <button type="submit" class="btn btn-outline-secondary">Logout</button>
-    </form>
+    <!-- Draft State -->
+    <div id="draftState" class="@(Model.League?.DraftStarted == true ? "" : "d-none")">
+        <div class="row">
+            <!-- Available Players Panel -->
+            <div class="col-md-5">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Available Players</h5>
+                        <div class="btn-group btn-group-sm mt-2" role="group">
+                            <button type="button" class="btn btn-outline-primary position-filter active" data-position="ALL">All</button>
+                            <button type="button" class="btn btn-outline-primary position-filter" data-position="QB">QB</button>
+                            <button type="button" class="btn btn-outline-primary position-filter" data-position="RB">RB</button>
+                            <button type="button" class="btn btn-outline-primary position-filter" data-position="WR">WR</button>
+                            <button type="button" class="btn btn-outline-primary position-filter" data-position="TE">TE</button>
+                            <button type="button" class="btn btn-outline-primary position-filter" data-position="K">K</button>
+                            <button type="button" class="btn btn-outline-primary position-filter" data-position="DST">DST</button>
+                        </div>
+                    </div>
+                    <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                        <table class="table table-sm table-hover" id="playersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Pos</th>
+                                    <th>Team</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="playersList">
+                                @foreach (var player in Model.AvailablePlayers)
+                                {
+                                    <tr data-player-id="@player.Id" data-position="@player.Position">
+                                        <td>@player.Name</td>
+                                        <td><span class="badge bg-secondary">@player.Position</span></td>
+                                        <td>@GetTeamAbbr(player.NflTeam)</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary draft-btn"
+                                                    data-player-id="@player.Id"
+                                                    data-position="@player.Position"
+                                                    data-name="@player.Name">
+                                                Draft
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        <!-- Defenses -->
+                        <h6 class="mt-3">Defenses</h6>
+                        <table class="table table-sm table-hover" id="defensesTable">
+                            <tbody id="defensesList">
+                                @foreach (var defense in Model.AvailableDefenses)
+                                {
+                                    <tr data-defense-id="@defense.Id">
+                                        <td>@GetTeamFullName(defense.NflTeam) Defense</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary draft-defense-btn"
+                                                    data-defense-id="@defense.Id"
+                                                    data-team="@defense.NflTeam">
+                                                Draft
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Draft Board -->
+            <div class="col-md-7">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Draft Board</h5>
+                    </div>
+                    <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Pick</th>
+                                    @foreach (var team in (Model.League?.Teams.OrderBy(t => t.DraftPosition) ?? Enumerable.Empty<FantasyFootball.Web.Models.Team>()))
+                                    {
+                                        <th class="text-center" id="header-@team.Id">@team.UserName</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody id="draftBoard">
+                                @for (int round = 1; round <= 7; round++)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">R@round</td>
+                                        @foreach (var team in (Model.League?.Teams.OrderBy(t => t.DraftPosition) ?? Enumerable.Empty<FantasyFootball.Web.Models.Team>()))
+                                        {
+                                            var pickNum = GetPickNumber(round, team.DraftPosition, 4);
+                                            <td class="text-center pick-cell" id="pick-@pickNum" data-team-id="@team.Id">
+                                                <small class="text-muted">#@pickNum</small>
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Your Roster -->
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5 class="mb-0">Your Roster</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" id="myRoster">
+                            <div class="col-auto">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="QB" style="width: 100px;">
+                                    <div class="slot-label text-muted small">QB</div>
+                                    <div class="slot-player">-</div>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="RB" style="width: 100px;">
+                                    <div class="slot-label text-muted small">RB</div>
+                                    <div class="slot-player">-</div>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="WR" style="width: 100px;">
+                                    <div class="slot-label text-muted small">WR</div>
+                                    <div class="slot-player">-</div>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="TE" style="width: 100px;">
+                                    <div class="slot-label text-muted small">TE</div>
+                                    <div class="slot-player">-</div>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="FLEX" style="width: 100px;">
+                                    <div class="slot-label text-muted small">FLEX</div>
+                                    <div class="slot-player">-</div>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="K" style="width: 100px;">
+                                    <div class="slot-label text-muted small">K</div>
+                                    <div class="slot-player">-</div>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="DST" style="width: 100px;">
+                                    <div class="slot-label text-muted small">DST</div>
+                                    <div class="slot-player">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Draft Complete -->
+    <div id="draftComplete" class="d-none">
+        <div class="alert alert-success">
+            <h4>Draft Complete!</h4>
+            <p>All picks have been made. Head to the scoreboard to see standings.</p>
+            <a href="/Scoreboard" class="btn btn-primary">View Scoreboard</a>
+        </div>
+    </div>
 </div>
+
+<!-- Position Selection Modal -->
+<div class="modal fade" id="positionModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Select Roster Slot</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Drafting: <strong id="draftingPlayerName"></strong></p>
+                <div id="slotOptions"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script>
+        const leagueId = @(Model.League?.Id ?? 0);
+        const currentTeamId = '@Model.CurrentTeam?.Id';
+        const currentTeamName = '@Model.CurrentTeam?.UserName';
+    </script>
+    <script src="~/js/draft.js"></script>
+}
+
+@functions {
+    string GetTeamAbbr(FantasyFootball.Web.Models.NflTeam team) => team switch
+    {
+        FantasyFootball.Web.Models.NflTeam.KansasCityChiefs => "KC",
+        FantasyFootball.Web.Models.NflTeam.BuffaloBills => "BUF",
+        FantasyFootball.Web.Models.NflTeam.PhiladelphiaEagles => "PHI",
+        FantasyFootball.Web.Models.NflTeam.WashingtonCommanders => "WAS",
+        _ => team.ToString()
+    };
+
+    string GetTeamFullName(FantasyFootball.Web.Models.NflTeam team) => team switch
+    {
+        FantasyFootball.Web.Models.NflTeam.KansasCityChiefs => "Kansas City Chiefs",
+        FantasyFootball.Web.Models.NflTeam.BuffaloBills => "Buffalo Bills",
+        FantasyFootball.Web.Models.NflTeam.PhiladelphiaEagles => "Philadelphia Eagles",
+        FantasyFootball.Web.Models.NflTeam.WashingtonCommanders => "Washington Commanders",
+        _ => team.ToString()
+    };
+
+    int GetPickNumber(int round, int draftPosition, int teamCount)
+    {
+        // Snake draft calculation
+        bool isReverseRound = round % 2 == 0;
+        int basePickInRound = isReverseRound ? (teamCount - draftPosition + 1) : draftPosition;
+        return (round - 1) * teamCount + basePickInRound;
+    }
+}
