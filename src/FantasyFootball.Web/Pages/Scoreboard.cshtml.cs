@@ -36,10 +36,13 @@ public class ScoreboardModel : PageModel
 
     public async Task<IActionResult> OnGetAsync(int? leagueId)
     {
-        // Find the league (use first active league if not specified)
+        // Find the league (use first completed league if not specified)
         League = leagueId.HasValue
             ? await _db.Leagues.Include(l => l.Teams).FirstOrDefaultAsync(l => l.Id == leagueId)
-            : await _db.Leagues.Include(l => l.Teams).FirstOrDefaultAsync();
+            : await _db.Leagues.Include(l => l.Teams)
+                .OrderByDescending(l => l.DraftComplete)
+                .ThenByDescending(l => l.Id)
+                .FirstOrDefaultAsync();
 
         if (League == null)
         {

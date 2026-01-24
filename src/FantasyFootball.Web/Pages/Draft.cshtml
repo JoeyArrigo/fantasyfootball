@@ -36,9 +36,17 @@
 
     <!-- Draft State -->
     <div id="draftState" class="@(Model.League?.DraftStarted == true ? "" : "d-none")">
+        <!-- Draft Complete Alert (shown inline when draft ends) -->
+        <div id="draftCompleteInline" class="d-none mb-3">
+            <div class="alert alert-success">
+                <h4>Draft Complete!</h4>
+                <p>All picks have been made. Head to the scoreboard to see standings.</p>
+                <a href="/Scoreboard?leagueId=@Model.League?.Id" class="btn btn-primary">View Scoreboard</a>
+            </div>
+        </div>
         <div class="row">
             <!-- Available Players Panel -->
-            <div class="col-md-5">
+            <div class="col-md-5" id="availablePlayersPanel">
                 <div class="card">
                     <div class="card-header">
                         <h5 class="mb-0">Available Players</h5>
@@ -115,7 +123,7 @@
             </div>
 
             <!-- Right Panel -->
-            <div class="col-md-7">
+            <div class="col-md-7" id="rosterAndBoardPanel">
                 <!-- Your Roster (moved above draft board) -->
                 <div class="card mb-3">
                     <div class="card-header">
@@ -212,7 +220,7 @@
         <div class="alert alert-success">
             <h4>Draft Complete!</h4>
             <p>All picks have been made. Head to the scoreboard to see standings.</p>
-            <a href="/Scoreboard" class="btn btn-primary">View Scoreboard</a>
+            <a href="/Scoreboard?leagueId=@Model.League?.Id" class="btn btn-primary">View Scoreboard</a>
         </div>
     </div>
 </div>

@@ -205,11 +205,24 @@ function updateDraftButtons() {
 }
 
 function showDraftComplete() {
-    document.getElementById('draftState').classList.add('d-none');
-    document.getElementById('draftComplete').classList.remove('d-none');
+    // Hide available players panel, keep roster and draft board visible
+    document.getElementById('availablePlayersPanel').classList.add('d-none');
+
+    // Expand roster/board panel to full width
+    const rosterPanel = document.getElementById('rosterAndBoardPanel');
+    rosterPanel.classList.remove('col-md-7');
+    rosterPanel.classList.add('col-12');
+
+    // Show inline draft complete alert
+    document.getElementById('draftCompleteInline').classList.remove('d-none');
+
+    // Update status badge
     document.getElementById('draftStatus').textContent = 'Draft Complete';
     document.getElementById('draftStatus').classList.remove('bg-success');
     document.getElementById('draftStatus').classList.add('bg-primary');
+
+    // Clear pick info
+    document.getElementById('currentPickInfo').textContent = '';
 }
 
 function updateDraftBoard(teams) {
