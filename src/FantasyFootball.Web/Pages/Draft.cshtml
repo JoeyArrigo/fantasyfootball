@@ -178,7 +178,7 @@
                         <table class="table table-sm table-bordered">
                             <thead>
                                 <tr>
-                                    <th>Pick</th>
+                                    <th>Round</th>
                                     @foreach (var team in (Model.League?.Teams.OrderBy(t => t.DraftPosition) ?? Enumerable.Empty<FantasyFootball.Web.Models.Team>()))
                                     {
                                         <th class="text-center" id="header-@team.Id">@team.UserName</th>
@@ -189,7 +189,7 @@
                                 @for (int round = 1; round <= 7; round++)
                                 {
                                     <tr>
-                                        <td class="fw-bold">R@round</td>
+                                        <td class="fw-bold">@round</td>
                                         @foreach (var team in (Model.League?.Teams.OrderBy(t => t.DraftPosition) ?? Enumerable.Empty<FantasyFootball.Web.Models.Team>()))
                                         {
                                             var pickNum = GetPickNumber(round, team.DraftPosition, 4);
