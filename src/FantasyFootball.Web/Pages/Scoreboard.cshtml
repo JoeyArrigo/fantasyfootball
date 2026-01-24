@@ -39,7 +39,7 @@
                             <th class="text-end">Total Points</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="standingsBody">
                         @{ var rank = 1; }
                         @foreach (var teamScore in Model.Standings)
                         {
@@ -81,7 +81,7 @@
                     <div class="card">
                         <div class="card-header d-flex justify-content-between align-items-center">
                             <h5 class="mb-0">@teamScore.Team.UserName</h5>
-                            <span class="badge bg-primary fs-6">@teamScore.TotalScore.ToString("F1") pts</span>
+                            <span id="team-score-@teamScore.Team.Id" class="badge bg-primary fs-6">@teamScore.TotalScore.ToString("F1") pts</span>
                         </div>
                         <div class="card-body p-0">
                             <table class="table table-sm mb-0">
@@ -140,11 +140,29 @@
         <!-- Admin Link -->
         <div class="mt-4">
             <a href="/Admin/Stats" class="btn btn-outline-secondary">
-                <i class="bi bi-gear"></i> Update Player Stats (Admin)
+                Update Player Stats (Admin)
             </a>
+            <button onclick="refreshScores()" class="btn btn-outline-primary ms-2">
+                Refresh Scores
+            </button>
         </div>
     }
 </div>
+
+@if (Model.League != null && Model.League.DraftComplete)
+{
+    @section Scripts {
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+        <script>
+            const leagueId = @Model.League.Id;
+            window.leagueId = leagueId;
+        </script>
+        <script src="~/js/scoreboard.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => initializeScoreboard(leagueId));
+        </script>
+    }
+}
 
 @functions {
     string GetTeamAbbr(FantasyFootball.Web.Models.NflTeam team) => team switch

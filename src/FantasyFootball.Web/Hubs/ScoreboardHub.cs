@@ -1,8 +1,64 @@
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.EntityFrameworkCore;
+using FantasyFootball.Web.Data;
+using FantasyFootball.Web.Services;
 
 namespace FantasyFootball.Web.Hubs;
 
 public class ScoreboardHub : Hub
 {
-    // To be implemented in Phase 4
+    private readonly AppDbContext _db;
+    private readonly ScoringService _scoringService;
+
+    public ScoreboardHub(AppDbContext db, ScoringService scoringService)
+    {
+        _db = db;
+        _scoringService = scoringService;
+    }
+
+    public async Task JoinScoreboard(int leagueId)
+    {
+        await Groups.AddToGroupAsync(Context.ConnectionId, $"league-{leagueId}");
+        await SendScoreUpdate(leagueId);
+    }
+
+    public async Task RequestUpdate(int leagueId)
+    {
+        await SendScoreUpdate(leagueId);
+    }
+
+    private async Task SendScoreUpdate(int leagueId)
+    {
+        var league = await _db.Leagues
+            .Include(l => l.Teams)
+            .FirstOrDefaultAsync(l => l.Id == leagueId);
+
+        if (league == null) return;
+
+        var standings = new List<object>();
+
+        foreach (var team in league.Teams)
+        {
+            var score = await _scoringService.CalculateTeamScoreAsync(team.Id);
+            standings.Add(new
+            {
+                teamId = team.Id,
+                teamName = team.UserName,
+                totalScore = score
+            });
+        }
+
+        // Sort by score descending
+        standings = standings
+            .OrderByDescending(s => ((dynamic)s).totalScore)
+            .ToList();
+
+        await Clients.Group($"league-{leagueId}").SendAsync("ScoreUpdate", standings);
+    }
+
+    // Called from Admin Stats page to broadcast updates
+    public async Task BroadcastScoreUpdate(int leagueId)
+    {
+        await SendScoreUpdate(leagueId);
+    }
 }
