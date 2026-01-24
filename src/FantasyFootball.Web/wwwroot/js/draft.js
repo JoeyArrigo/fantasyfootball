@@ -43,6 +43,9 @@ async function initializeConnection() {
             li.textContent = team.userName;
             teamList.appendChild(li);
         });
+
+        // Update draft board to include all teams
+        updateDraftBoard(data.teams);
     });
 
     // Handle draft started
@@ -207,6 +210,54 @@ function showDraftComplete() {
     document.getElementById('draftStatus').textContent = 'Draft Complete';
     document.getElementById('draftStatus').classList.remove('bg-success');
     document.getElementById('draftStatus').classList.add('bg-primary');
+}
+
+function updateDraftBoard(teams) {
+    // Sort teams by draft position
+    const sortedTeams = [...teams].sort((a, b) => a.draftPosition - b.draftPosition);
+    const teamCount = sortedTeams.length;
+
+    // Update header row
+    const headerRow = document.querySelector('#draftBoard').closest('table').querySelector('thead tr');
+    headerRow.innerHTML = '<th>Round</th>';
+    sortedTeams.forEach(team => {
+        const th = document.createElement('th');
+        th.className = 'text-center';
+        th.id = `header-${team.id}`;
+        th.textContent = team.userName;
+        headerRow.appendChild(th);
+    });
+
+    // Update body rows
+    const draftBoard = document.getElementById('draftBoard');
+    draftBoard.innerHTML = '';
+
+    for (let round = 1; round <= 7; round++) {
+        const tr = document.createElement('tr');
+        const roundCell = document.createElement('td');
+        roundCell.className = 'fw-bold';
+        roundCell.textContent = round;
+        tr.appendChild(roundCell);
+
+        sortedTeams.forEach(team => {
+            const pickNum = getPickNumber(round, team.draftPosition, teamCount);
+            const td = document.createElement('td');
+            td.className = 'text-center pick-cell';
+            td.id = `pick-${pickNum}`;
+            td.dataset.teamId = team.id;
+            td.innerHTML = `<small class="text-muted">#${pickNum}</small>`;
+            tr.appendChild(td);
+        });
+
+        draftBoard.appendChild(tr);
+    }
+}
+
+function getPickNumber(round, draftPosition, teamCount) {
+    // Snake draft calculation
+    const isReverseRound = round % 2 === 0;
+    const basePickInRound = isReverseRound ? (teamCount - draftPosition + 1) : draftPosition;
+    return (round - 1) * teamCount + basePickInRound;
 }
 
 // Position filtering
