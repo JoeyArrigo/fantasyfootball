@@ -104,44 +104,10 @@
                 </div>
             </div>
 
-            <!-- Draft Board -->
+            <!-- Right Panel -->
             <div class="col-md-7">
-                <div class="card">
-                    <div class="card-header">
-                        <h5 class="mb-0">Draft Board</h5>
-                    </div>
-                    <div class="card-body" style="max-height: 500px; overflow-y: auto;">
-                        <table class="table table-sm table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>Pick</th>
-                                    @foreach (var team in (Model.League?.Teams.OrderBy(t => t.DraftPosition) ?? Enumerable.Empty<FantasyFootball.Web.Models.Team>()))
-                                    {
-                                        <th class="text-center" id="header-@team.Id">@team.UserName</th>
-                                    }
-                                </tr>
-                            </thead>
-                            <tbody id="draftBoard">
-                                @for (int round = 1; round <= 7; round++)
-                                {
-                                    <tr>
-                                        <td class="fw-bold">R@round</td>
-                                        @foreach (var team in (Model.League?.Teams.OrderBy(t => t.DraftPosition) ?? Enumerable.Empty<FantasyFootball.Web.Models.Team>()))
-                                        {
-                                            var pickNum = GetPickNumber(round, team.DraftPosition, 4);
-                                            <td class="text-center pick-cell" id="pick-@pickNum" data-team-id="@team.Id">
-                                                <small class="text-muted">#@pickNum</small>
-                                            </td>
-                                        }
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Your Roster -->
-                <div class="card mt-3">
+                <!-- Your Roster (moved above draft board) -->
+                <div class="card mb-3">
                     <div class="card-header">
                         <h5 class="mb-0">Your Roster</h5>
                     </div>
@@ -192,6 +158,41 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Draft Board -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Draft Board</h5>
+                    </div>
+                    <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Pick</th>
+                                    @foreach (var team in (Model.League?.Teams.OrderBy(t => t.DraftPosition) ?? Enumerable.Empty<FantasyFootball.Web.Models.Team>()))
+                                    {
+                                        <th class="text-center" id="header-@team.Id">@team.UserName</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody id="draftBoard">
+                                @for (int round = 1; round <= 7; round++)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">R@round</td>
+                                        @foreach (var team in (Model.League?.Teams.OrderBy(t => t.DraftPosition) ?? Enumerable.Empty<FantasyFootball.Web.Models.Team>()))
+                                        {
+                                            var pickNum = GetPickNumber(round, team.DraftPosition, 4);
+                                            <td class="text-center pick-cell" id="pick-@pickNum" data-team-id="@team.Id">
+                                                <small class="text-muted">#@pickNum</small>
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -235,19 +236,19 @@
 @functions {
     string GetTeamAbbr(FantasyFootball.Web.Models.NflTeam team) => team switch
     {
-        FantasyFootball.Web.Models.NflTeam.KansasCityChiefs => "KC",
-        FantasyFootball.Web.Models.NflTeam.BuffaloBills => "BUF",
-        FantasyFootball.Web.Models.NflTeam.PhiladelphiaEagles => "PHI",
-        FantasyFootball.Web.Models.NflTeam.WashingtonCommanders => "WAS",
+        FantasyFootball.Web.Models.NflTeam.LAR => "LAR",
+        FantasyFootball.Web.Models.NflTeam.SEA => "SEA",
+        FantasyFootball.Web.Models.NflTeam.NE => "NE",
+        FantasyFootball.Web.Models.NflTeam.DEN => "DEN",
         _ => team.ToString()
     };
 
     string GetTeamFullName(FantasyFootball.Web.Models.NflTeam team) => team switch
     {
-        FantasyFootball.Web.Models.NflTeam.KansasCityChiefs => "Kansas City Chiefs",
-        FantasyFootball.Web.Models.NflTeam.BuffaloBills => "Buffalo Bills",
-        FantasyFootball.Web.Models.NflTeam.PhiladelphiaEagles => "Philadelphia Eagles",
-        FantasyFootball.Web.Models.NflTeam.WashingtonCommanders => "Washington Commanders",
+        FantasyFootball.Web.Models.NflTeam.LAR => "Los Angeles Rams",
+        FantasyFootball.Web.Models.NflTeam.SEA => "Seattle Seahawks",
+        FantasyFootball.Web.Models.NflTeam.NE => "New England Patriots",
+        FantasyFootball.Web.Models.NflTeam.DEN => "Denver Broncos",
         _ => team.ToString()
     };
 

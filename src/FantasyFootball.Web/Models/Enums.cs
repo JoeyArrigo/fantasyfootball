@@ -2,10 +2,10 @@ namespace FantasyFootball.Web.Models;
 
 public enum NflTeam
 {
-    KansasCityChiefs,
-    BuffaloBills,
-    PhiladelphiaEagles,
-    WashingtonCommanders
+    LAR,  // Los Angeles Rams
+    SEA,  // Seattle Seahawks
+    NE,   // New England Patriots
+    DEN   // Denver Broncos
 }
 
 public enum Position

@@ -46,76 +46,59 @@ public class AppDbContext : IdentityDbContext<Team>
 
     private static void SeedNflPlayers(ModelBuilder builder)
     {
-        var players = new List<NflPlayer>();
-        int id = 1;
-
-        // Kansas City Chiefs
-        players.AddRange(new[]
+        // Players sorted by projected points (default draft order)
+        var players = new List<NflPlayer>
         {
-            new NflPlayer { Id = id++, Name = "Patrick Mahomes", NflTeam = NflTeam.KansasCityChiefs, Position = Position.QB },
-            new NflPlayer { Id = id++, Name = "Isiah Pacheco", NflTeam = NflTeam.KansasCityChiefs, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Kareem Hunt", NflTeam = NflTeam.KansasCityChiefs, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Travis Kelce", NflTeam = NflTeam.KansasCityChiefs, Position = Position.TE },
-            new NflPlayer { Id = id++, Name = "Xavier Worthy", NflTeam = NflTeam.KansasCityChiefs, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "DeAndre Hopkins", NflTeam = NflTeam.KansasCityChiefs, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "JuJu Smith-Schuster", NflTeam = NflTeam.KansasCityChiefs, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Noah Gray", NflTeam = NflTeam.KansasCityChiefs, Position = Position.TE },
-            new NflPlayer { Id = id++, Name = "Harrison Butker", NflTeam = NflTeam.KansasCityChiefs, Position = Position.K },
-            new NflPlayer { Id = id++, Name = "Samaje Perine", NflTeam = NflTeam.KansasCityChiefs, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Mecole Hardman", NflTeam = NflTeam.KansasCityChiefs, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Justin Watson", NflTeam = NflTeam.KansasCityChiefs, Position = Position.WR },
-        });
+            // Top tier
+            new NflPlayer { Id = 1, Name = "Kyren Williams", NflTeam = NflTeam.LAR, Position = Position.RB },
+            new NflPlayer { Id = 2, Name = "Puka Nacua", NflTeam = NflTeam.LAR, Position = Position.WR },
+            new NflPlayer { Id = 3, Name = "Matthew Stafford", NflTeam = NflTeam.LAR, Position = Position.QB },
+            new NflPlayer { Id = 4, Name = "Jaxon Smith-Njigba", NflTeam = NflTeam.SEA, Position = Position.WR },
+            new NflPlayer { Id = 5, Name = "Kenneth Walker III", NflTeam = NflTeam.SEA, Position = Position.RB },
+            new NflPlayer { Id = 6, Name = "Drake Maye", NflTeam = NflTeam.NE, Position = Position.QB },
+            new NflPlayer { Id = 7, Name = "Sam Darnold", NflTeam = NflTeam.SEA, Position = Position.QB },
+            new NflPlayer { Id = 8, Name = "Rhamondre Stevenson", NflTeam = NflTeam.NE, Position = Position.RB },
+            new NflPlayer { Id = 9, Name = "Courtland Sutton", NflTeam = NflTeam.DEN, Position = Position.WR },
+            new NflPlayer { Id = 10, Name = "DK Metcalf", NflTeam = NflTeam.SEA, Position = Position.WR },
 
-        // Buffalo Bills
-        players.AddRange(new[]
-        {
-            new NflPlayer { Id = id++, Name = "Josh Allen", NflTeam = NflTeam.BuffaloBills, Position = Position.QB },
-            new NflPlayer { Id = id++, Name = "James Cook", NflTeam = NflTeam.BuffaloBills, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Ray Davis", NflTeam = NflTeam.BuffaloBills, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Dalton Kincaid", NflTeam = NflTeam.BuffaloBills, Position = Position.TE },
-            new NflPlayer { Id = id++, Name = "Khalil Shakir", NflTeam = NflTeam.BuffaloBills, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Keon Coleman", NflTeam = NflTeam.BuffaloBills, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Curtis Samuel", NflTeam = NflTeam.BuffaloBills, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Dawson Knox", NflTeam = NflTeam.BuffaloBills, Position = Position.TE },
-            new NflPlayer { Id = id++, Name = "Tyler Bass", NflTeam = NflTeam.BuffaloBills, Position = Position.K },
-            new NflPlayer { Id = id++, Name = "Ty Johnson", NflTeam = NflTeam.BuffaloBills, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Mack Hollins", NflTeam = NflTeam.BuffaloBills, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Amari Cooper", NflTeam = NflTeam.BuffaloBills, Position = Position.WR },
-        });
+            // Mid tier
+            new NflPlayer { Id = 11, Name = "Cooper Kupp", NflTeam = NflTeam.LAR, Position = Position.WR },
+            new NflPlayer { Id = 12, Name = "Jarrett Stidham", NflTeam = NflTeam.DEN, Position = Position.QB },
+            new NflPlayer { Id = 13, Name = "Hunter Henry", NflTeam = NflTeam.NE, Position = Position.TE },
+            new NflPlayer { Id = 14, Name = "RJ Harvey", NflTeam = NflTeam.DEN, Position = Position.RB },
+            new NflPlayer { Id = 15, Name = "Stefon Diggs", NflTeam = NflTeam.NE, Position = Position.WR },
+            new NflPlayer { Id = 16, Name = "J.K. Dobbins", NflTeam = NflTeam.DEN, Position = Position.RB },
+            new NflPlayer { Id = 17, Name = "Colby Parkinson", NflTeam = NflTeam.LAR, Position = Position.TE },
+            new NflPlayer { Id = 18, Name = "Jason Myers", NflTeam = NflTeam.SEA, Position = Position.K },
+            new NflPlayer { Id = 19, Name = "Evan Engram", NflTeam = NflTeam.DEN, Position = Position.TE },
+            new NflPlayer { Id = 20, Name = "Joshua Karty", NflTeam = NflTeam.LAR, Position = Position.K },
 
-        // Philadelphia Eagles
-        players.AddRange(new[]
-        {
-            new NflPlayer { Id = id++, Name = "Jalen Hurts", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.QB },
-            new NflPlayer { Id = id++, Name = "Saquon Barkley", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Kenneth Gainwell", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Dallas Goedert", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.TE },
-            new NflPlayer { Id = id++, Name = "A.J. Brown", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "DeVonta Smith", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Jahan Dotson", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Grant Calcaterra", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.TE },
-            new NflPlayer { Id = id++, Name = "Jake Elliott", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.K },
-            new NflPlayer { Id = id++, Name = "Will Shipley", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Britain Covey", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Johnny Wilson", NflTeam = NflTeam.PhiladelphiaEagles, Position = Position.WR },
-        });
+            // Lower tier
+            new NflPlayer { Id = 21, Name = "Kayshon Boutte", NflTeam = NflTeam.NE, Position = Position.WR },
+            new NflPlayer { Id = 22, Name = "TreVeyon Henderson", NflTeam = NflTeam.NE, Position = Position.RB },
+            new NflPlayer { Id = 23, Name = "Zach Charbonnet", NflTeam = NflTeam.SEA, Position = Position.RB },
+            new NflPlayer { Id = 24, Name = "Demario Douglas", NflTeam = NflTeam.NE, Position = Position.WR },
+            new NflPlayer { Id = 25, Name = "Tyler Lockett", NflTeam = NflTeam.SEA, Position = Position.WR },
+            new NflPlayer { Id = 26, Name = "Blake Corum", NflTeam = NflTeam.LAR, Position = Position.RB },
+            new NflPlayer { Id = 27, Name = "Marvin Mims Jr.", NflTeam = NflTeam.DEN, Position = Position.WR },
+            new NflPlayer { Id = 28, Name = "Noah Fant", NflTeam = NflTeam.SEA, Position = Position.TE },
+            new NflPlayer { Id = 29, Name = "AJ Barner", NflTeam = NflTeam.SEA, Position = Position.TE },
+            new NflPlayer { Id = 30, Name = "Troy Franklin", NflTeam = NflTeam.DEN, Position = Position.WR },
 
-        // Washington Commanders
-        players.AddRange(new[]
-        {
-            new NflPlayer { Id = id++, Name = "Jayden Daniels", NflTeam = NflTeam.WashingtonCommanders, Position = Position.QB },
-            new NflPlayer { Id = id++, Name = "Brian Robinson Jr.", NflTeam = NflTeam.WashingtonCommanders, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Austin Ekeler", NflTeam = NflTeam.WashingtonCommanders, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Zach Ertz", NflTeam = NflTeam.WashingtonCommanders, Position = Position.TE },
-            new NflPlayer { Id = id++, Name = "Terry McLaurin", NflTeam = NflTeam.WashingtonCommanders, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Dyami Brown", NflTeam = NflTeam.WashingtonCommanders, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Olamide Zaccheaus", NflTeam = NflTeam.WashingtonCommanders, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "John Bates", NflTeam = NflTeam.WashingtonCommanders, Position = Position.TE },
-            new NflPlayer { Id = id++, Name = "Zane Gonzalez", NflTeam = NflTeam.WashingtonCommanders, Position = Position.K },
-            new NflPlayer { Id = id++, Name = "Jeremy McNichols", NflTeam = NflTeam.WashingtonCommanders, Position = Position.RB },
-            new NflPlayer { Id = id++, Name = "Noah Brown", NflTeam = NflTeam.WashingtonCommanders, Position = Position.WR },
-            new NflPlayer { Id = id++, Name = "Luke McCaffrey", NflTeam = NflTeam.WashingtonCommanders, Position = Position.WR },
-        });
+            // Deep picks
+            new NflPlayer { Id = 31, Name = "Chad Ryland", NflTeam = NflTeam.NE, Position = Position.K },
+            new NflPlayer { Id = 32, Name = "Demarcus Robinson", NflTeam = NflTeam.LAR, Position = Position.WR },
+            new NflPlayer { Id = 33, Name = "Wil Lutz", NflTeam = NflTeam.DEN, Position = Position.K },
+            new NflPlayer { Id = 34, Name = "Ja'Lynn Polk", NflTeam = NflTeam.NE, Position = Position.WR },
+            new NflPlayer { Id = 35, Name = "Jake Bobo", NflTeam = NflTeam.SEA, Position = Position.WR },
+            new NflPlayer { Id = 36, Name = "Greg Dulcich", NflTeam = NflTeam.DEN, Position = Position.TE },
+            new NflPlayer { Id = 37, Name = "Tutu Atwell", NflTeam = NflTeam.LAR, Position = Position.WR },
+            new NflPlayer { Id = 38, Name = "Antonio Gibson", NflTeam = NflTeam.NE, Position = Position.RB },
+            new NflPlayer { Id = 39, Name = "Davis Allen", NflTeam = NflTeam.LAR, Position = Position.TE },
+            new NflPlayer { Id = 40, Name = "Javonte Williams", NflTeam = NflTeam.DEN, Position = Position.RB },
+            new NflPlayer { Id = 41, Name = "Austin Hooper", NflTeam = NflTeam.NE, Position = Position.TE },
+            new NflPlayer { Id = 42, Name = "Kenny McIntosh", NflTeam = NflTeam.SEA, Position = Position.RB },
+        };
 
         builder.Entity<NflPlayer>().HasData(players);
     }
@@ -123,10 +106,10 @@ public class AppDbContext : IdentityDbContext<Team>
     private static void SeedNflDefenses(ModelBuilder builder)
     {
         builder.Entity<NflDefense>().HasData(
-            new NflDefense { Id = 1, NflTeam = NflTeam.KansasCityChiefs },
-            new NflDefense { Id = 2, NflTeam = NflTeam.BuffaloBills },
-            new NflDefense { Id = 3, NflTeam = NflTeam.PhiladelphiaEagles },
-            new NflDefense { Id = 4, NflTeam = NflTeam.WashingtonCommanders }
+            new NflDefense { Id = 1, NflTeam = NflTeam.DEN },
+            new NflDefense { Id = 2, NflTeam = NflTeam.SEA },
+            new NflDefense { Id = 3, NflTeam = NflTeam.NE },
+            new NflDefense { Id = 4, NflTeam = NflTeam.LAR }
         );
     }
 }

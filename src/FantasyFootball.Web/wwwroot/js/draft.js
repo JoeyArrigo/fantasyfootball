@@ -12,7 +12,18 @@ const positionMap = {
 };
 
 const nflTeamMap = {
-    0: 'KC', 1: 'BUF', 2: 'PHI', 3: 'WAS'
+    0: 'LAR', 1: 'SEA', 2: 'NE', 3: 'DEN'
+};
+
+// Position colors for draft board
+const positionColors = {
+    'QB': '#ff6b6b',   // Red
+    'RB': '#4ecdc4',   // Teal
+    'WR': '#45b7d1',   // Blue
+    'TE': '#f9ca24',   // Yellow
+    'K': '#a29bfe',    // Purple
+    'DST': '#fd79a8',  // Pink
+    'FLEX': '#00b894'  // Green
 };
 
 // Initialize SignalR connection
@@ -42,6 +53,9 @@ async function initializeConnection() {
         document.getElementById('draftStatus').classList.remove('bg-secondary');
         document.getElementById('draftStatus').classList.add('bg-success');
 
+        // Store draft order for calculating picks until turn
+        window.draftOrder = JSON.parse(data.draftOrder);
+
         currentPickerTeamId = data.currentPickerTeamId;
         updateCurrentPickInfo(data.currentPick, currentPickerTeamId);
         updateDraftButtons();
@@ -57,8 +71,11 @@ async function initializeConnection() {
         const pickCell = document.getElementById(`pick-${data.pickNumber}`);
         if (pickCell) {
             const pos = positionMap[data.player.position] || data.slotPosition;
-            pickCell.innerHTML = `<strong>${data.player.name}</strong><br><small>${pos}</small>`;
-            pickCell.classList.add('table-success');
+            const color = positionColors[data.slotPosition] || positionColors[pos] || '#6c757d';
+            pickCell.innerHTML = `<strong>${data.player.name}</strong><br><small>${data.slotPosition}</small>`;
+            pickCell.style.backgroundColor = color;
+            pickCell.style.color = '#fff';
+            pickCell.classList.remove('table-success');
         }
 
         // Update roster if it's our pick
@@ -92,7 +109,9 @@ async function initializeConnection() {
         if (pickCell) {
             const teamName = nflTeamMap[data.defense.nflTeam] || data.defense.nflTeam;
             pickCell.innerHTML = `<strong>${teamName} DEF</strong><br><small>DST</small>`;
-            pickCell.classList.add('table-success');
+            pickCell.style.backgroundColor = positionColors['DST'];
+            pickCell.style.color = '#fff';
+            pickCell.classList.remove('table-success');
         }
 
         // Update roster if it's our pick
@@ -135,8 +154,37 @@ function updateCurrentPickInfo(pickNumber, pickerTeamId) {
     if (pickerTeamId === currentTeamId) {
         info.innerHTML = `<strong class="text-success">Pick #${pickNumber} - YOUR TURN!</strong>`;
     } else {
-        info.innerHTML = `Pick #${pickNumber} - Waiting for other team...`;
+        // Calculate picks until my turn
+        const picksUntilTurn = calculatePicksUntilTurn(pickNumber);
+        if (picksUntilTurn > 0) {
+            info.innerHTML = `Pick #${pickNumber} - <span class="text-muted">${picksUntilTurn} pick${picksUntilTurn > 1 ? 's' : ''} until your turn</span>`;
+        } else {
+            info.innerHTML = `Pick #${pickNumber} - Waiting...`;
+        }
     }
+}
+
+function calculatePicksUntilTurn(currentPick) {
+    // Need draft order to calculate - stored when draft starts
+    if (!window.draftOrder || window.draftOrder.length === 0) return 0;
+
+    const teamCount = window.draftOrder.length;
+
+    // Find picks until we pick again
+    for (let i = 0; i < 28; i++) {
+        const futurePick = currentPick + i;
+        if (futurePick > 28) return 0; // Draft will be over
+
+        const round = Math.floor((futurePick - 1) / teamCount);
+        const positionInRound = (futurePick - 1) % teamCount;
+        const isReverseRound = round % 2 === 1;
+        const index = isReverseRound ? (teamCount - 1 - positionInRound) : positionInRound;
+
+        if (window.draftOrder[index] === currentTeamId) {
+            return i;
+        }
+    }
+    return 0;
 }
 
 function updateDraftButtons() {
@@ -193,22 +241,21 @@ document.addEventListener('click', (e) => {
         const playerPosition = e.target.dataset.position;
         const playerName = e.target.dataset.name;
 
-        // Determine eligible slots
-        const eligibleSlots = getEligibleSlots(playerPosition);
-        const availableSlots = eligibleSlots.filter(s => !filledSlots.has(s));
+        // Get natural position name
+        const naturalSlot = positionMap[playerPosition] || playerPosition;
 
-        if (availableSlots.length === 0) {
+        // Auto-assign: use natural position if available, otherwise FLEX
+        let targetSlot;
+        if (!filledSlots.has(naturalSlot)) {
+            targetSlot = naturalSlot;
+        } else if (['RB', 'WR', 'TE'].includes(naturalSlot) && !filledSlots.has('FLEX')) {
+            targetSlot = 'FLEX';
+        } else {
             alert('No available roster slots for this position');
             return;
         }
 
-        if (availableSlots.length === 1) {
-            // Auto-select the only available slot
-            makePick(playerId, availableSlots[0]);
-        } else {
-            // Show modal to select slot
-            showSlotModal(playerId, playerName, availableSlots);
-        }
+        makePick(playerId, targetSlot);
     }
 
     if (e.target.classList.contains('draft-defense-btn')) {

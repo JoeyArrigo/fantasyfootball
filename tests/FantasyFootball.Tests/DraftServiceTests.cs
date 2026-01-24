@@ -30,8 +30,8 @@ public class DraftServiceTests : IDisposable
         // Arrange
         var league = new League { Id = 1 };
         var team = new Team { Id = "team1", UserName = "Team1", LeagueId = 1, DraftPosition = 1 };
-        var player1 = new NflPlayer { Id = 1, Name = "Patrick Mahomes", Position = Position.QB, NflTeam = NflTeam.KansasCityChiefs };
-        var player2 = new NflPlayer { Id = 2, Name = "Josh Allen", Position = Position.QB, NflTeam = NflTeam.BuffaloBills };
+        var player1 = new NflPlayer { Id = 1, Name = "Patrick Mahomes", Position = Position.QB, NflTeam = NflTeam.LAR };
+        var player2 = new NflPlayer { Id = 2, Name = "Josh Allen", Position = Position.QB, NflTeam = NflTeam.SEA };
 
         _db.Leagues.Add(league);
         _db.Users.Add(team);
@@ -61,7 +61,7 @@ public class DraftServiceTests : IDisposable
         // Arrange
         var league = new League { Id = 1, DraftStarted = true, CurrentPick = 1, DraftOrder = "[\"team1\"]" };
         var team = new Team { Id = "team1", UserName = "Team1", LeagueId = 1, DraftPosition = 1 };
-        var rbPlayer = new NflPlayer { Id = 1, Name = "Saquon Barkley", Position = Position.RB, NflTeam = NflTeam.PhiladelphiaEagles };
+        var rbPlayer = new NflPlayer { Id = 1, Name = "Saquon Barkley", Position = Position.RB, NflTeam = NflTeam.NE };
 
         _db.Leagues.Add(league);
         _db.Users.Add(team);
@@ -81,7 +81,7 @@ public class DraftServiceTests : IDisposable
         // Arrange
         var league = new League { Id = 1, DraftStarted = true, CurrentPick = 1, DraftOrder = "[\"team1\"]" };
         var team = new Team { Id = "team1", UserName = "Team1", LeagueId = 1, DraftPosition = 1 };
-        var rbPlayer = new NflPlayer { Id = 1, Name = "Saquon Barkley", Position = Position.RB, NflTeam = NflTeam.PhiladelphiaEagles };
+        var rbPlayer = new NflPlayer { Id = 1, Name = "Saquon Barkley", Position = Position.RB, NflTeam = NflTeam.NE };
 
         _db.Leagues.Add(league);
         _db.Users.Add(team);
@@ -139,7 +139,7 @@ public class DraftServiceTests : IDisposable
         };
         var team1 = new Team { Id = "team1", UserName = "Team1", LeagueId = 1, DraftPosition = 1 };
         var team2 = new Team { Id = "team2", UserName = "Team2", LeagueId = 1, DraftPosition = 2 };
-        var player = new NflPlayer { Id = 1, Name = "Patrick Mahomes", Position = Position.QB, NflTeam = NflTeam.KansasCityChiefs };
+        var player = new NflPlayer { Id = 1, Name = "Patrick Mahomes", Position = Position.QB, NflTeam = NflTeam.LAR };
 
         _db.Leagues.Add(league);
         _db.Users.AddRange(team1, team2);
@@ -165,7 +165,7 @@ public class DraftServiceTests : IDisposable
             DraftOrder = "[\"team1\",\"team2\"]"
         };
         var team = new Team { Id = "team1", UserName = "Team1", LeagueId = 1, DraftPosition = 1 };
-        var player = new NflPlayer { Id = 1, Name = "Patrick Mahomes", Position = Position.QB, NflTeam = NflTeam.KansasCityChiefs };
+        var player = new NflPlayer { Id = 1, Name = "Patrick Mahomes", Position = Position.QB, NflTeam = NflTeam.LAR };
 
         _db.Leagues.Add(league);
         _db.Users.Add(team);
@@ -194,7 +194,7 @@ public class DraftServiceTests : IDisposable
         };
         var team1 = new Team { Id = "team1", UserName = "Team1", LeagueId = 1, DraftPosition = 1 };
         var team2 = new Team { Id = "team2", UserName = "Team2", LeagueId = 1, DraftPosition = 2 };
-        var player = new NflPlayer { Id = 1, Name = "Patrick Mahomes", Position = Position.QB, NflTeam = NflTeam.KansasCityChiefs };
+        var player = new NflPlayer { Id = 1, Name = "Patrick Mahomes", Position = Position.QB, NflTeam = NflTeam.LAR };
 
         _db.Leagues.Add(league);
         _db.Users.AddRange(team1, team2);
