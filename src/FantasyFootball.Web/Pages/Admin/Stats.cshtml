@@ -1,0 +1,238 @@
+@page
+@model FantasyFootball.Web.Pages.Admin.StatsModel
+@{
+    ViewData["Title"] = "Update Player Stats";
+}
+
+<div class="container">
+    <h2 class="mb-4">Update Player Stats</h2>
+    <p class="text-muted">Enter game statistics to update fantasy scores.</p>
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @Model.StatusMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-12">
+            <a href="/Scoreboard" class="btn btn-outline-primary mb-3">← Back to Scoreboard</a>
+        </div>
+    </div>
+
+    <!-- Defense Stats -->
+    <h4 class="mt-4 mb-3">Defense/Special Teams</h4>
+    <div class="row">
+        @foreach (var defense in Model.Defenses)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-dark text-white">
+                        <strong>@GetTeamFullName(defense.NflTeam)</strong>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-page-handler="UpdateDefense">
+                            <input type="hidden" name="defenseId" value="@defense.Id" />
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <label class="form-label small">Pts Allowed</label>
+                                    <input type="number" class="form-control form-control-sm" name="pointsAllowed" value="@defense.PointsAllowed" min="0" />
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label small">Sacks</label>
+                                    <input type="number" class="form-control form-control-sm" name="sacks" value="@defense.Sacks" min="0" />
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label small">INTs</label>
+                                    <input type="number" class="form-control form-control-sm" name="defenseInterceptions" value="@defense.Interceptions" min="0" />
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label small">Fum Rec</label>
+                                    <input type="number" class="form-control form-control-sm" name="fumblesRecovered" value="@defense.FumblesRecovered" min="0" />
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label small">Def TDs</label>
+                                    <input type="number" class="form-control form-control-sm" name="defensiveTDs" value="@defense.DefensiveTDs" min="0" />
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label small">Safeties</label>
+                                    <input type="number" class="form-control form-control-sm" name="safeties" value="@defense.Safeties" min="0" />
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <button type="submit" class="btn btn-primary btn-sm w-100">Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Player Stats by Team -->
+    @foreach (var team in Enum.GetValues<FantasyFootball.Web.Models.NflTeam>())
+    {
+        var teamPlayers = Model.Players.Where(p => p.NflTeam == team).ToList();
+        if (teamPlayers.Any())
+        {
+            <h4 class="mt-4 mb-3">@GetTeamFullName(team)</h4>
+
+            <div class="accordion mb-4" id="accordion-@team">
+                @foreach (var player in teamPlayers)
+                {
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#player-@player.Id">
+                                <span class="badge @GetPositionBadgeClass(player.Position) me-2">@player.Position</span>
+                                @player.Name
+                            </button>
+                        </h2>
+                        <div id="player-@player.Id" class="accordion-collapse collapse" data-bs-parent="#accordion-@team">
+                            <div class="accordion-body">
+                                <form method="post" asp-page-handler="UpdatePlayer">
+                                    <input type="hidden" name="playerId" value="@player.Id" />
+
+                                    @if (player.Position == FantasyFootball.Web.Models.Position.QB)
+                                    {
+                                        <h6>Passing</h6>
+                                        <div class="row g-2 mb-3">
+                                            <div class="col-4">
+                                                <label class="form-label small">Pass Yds</label>
+                                                <input type="number" class="form-control form-control-sm" name="passYards" value="@player.PassYards" />
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="form-label small">Pass TDs</label>
+                                                <input type="number" class="form-control form-control-sm" name="passTDs" value="@player.PassTDs" />
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="form-label small">INTs</label>
+                                                <input type="number" class="form-control form-control-sm" name="interceptions" value="@player.Interceptions" />
+                                            </div>
+                                        </div>
+                                    }
+
+                                    @if (player.Position == FantasyFootball.Web.Models.Position.RB || player.Position == FantasyFootball.Web.Models.Position.QB)
+                                    {
+                                        <h6>Rushing</h6>
+                                        <div class="row g-2 mb-3">
+                                            <div class="col-6">
+                                                <label class="form-label small">Rush Yds</label>
+                                                <input type="number" class="form-control form-control-sm" name="rushYards" value="@player.RushYards" />
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label small">Rush TDs</label>
+                                                <input type="number" class="form-control form-control-sm" name="rushTDs" value="@player.RushTDs" />
+                                            </div>
+                                        </div>
+                                    }
+
+                                    @if (player.Position == FantasyFootball.Web.Models.Position.RB ||
+                                         player.Position == FantasyFootball.Web.Models.Position.WR ||
+                                         player.Position == FantasyFootball.Web.Models.Position.TE)
+                                    {
+                                        <h6>Receiving</h6>
+                                        <div class="row g-2 mb-3">
+                                            <div class="col-4">
+                                                <label class="form-label small">Receptions</label>
+                                                <input type="number" class="form-control form-control-sm" name="receptions" value="@player.Receptions" />
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="form-label small">Rec Yds</label>
+                                                <input type="number" class="form-control form-control-sm" name="recYards" value="@player.RecYards" />
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="form-label small">Rec TDs</label>
+                                                <input type="number" class="form-control form-control-sm" name="recTDs" value="@player.RecTDs" />
+                                            </div>
+                                        </div>
+                                    }
+
+                                    @if (player.Position != FantasyFootball.Web.Models.Position.K)
+                                    {
+                                        <h6>Turnovers</h6>
+                                        <div class="row g-2 mb-3">
+                                            <div class="col-6">
+                                                <label class="form-label small">Fumbles Lost</label>
+                                                <input type="number" class="form-control form-control-sm" name="fumblesLost" value="@player.FumblesLost" />
+                                            </div>
+                                        </div>
+                                    }
+
+                                    @if (player.Position == FantasyFootball.Web.Models.Position.K)
+                                    {
+                                        <h6>Kicking</h6>
+                                        <div class="row g-2 mb-3">
+                                            <div class="col-6">
+                                                <label class="form-label small">FGs Made</label>
+                                                <input type="number" class="form-control form-control-sm" name="fieldGoalsMade" value="@player.FieldGoalsMade" />
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label small">XPs Made</label>
+                                                <input type="number" class="form-control form-control-sm" name="extraPointsMade" value="@player.ExtraPointsMade" />
+                                            </div>
+                                        </div>
+                                    }
+
+                                    <!-- Hidden fields for stats not shown for this position -->
+                                    @if (player.Position != FantasyFootball.Web.Models.Position.QB)
+                                    {
+                                        <input type="hidden" name="passYards" value="@player.PassYards" />
+                                        <input type="hidden" name="passTDs" value="@player.PassTDs" />
+                                        <input type="hidden" name="interceptions" value="@player.Interceptions" />
+                                    }
+                                    @if (player.Position != FantasyFootball.Web.Models.Position.RB && player.Position != FantasyFootball.Web.Models.Position.QB)
+                                    {
+                                        <input type="hidden" name="rushYards" value="@player.RushYards" />
+                                        <input type="hidden" name="rushTDs" value="@player.RushTDs" />
+                                    }
+                                    @if (player.Position != FantasyFootball.Web.Models.Position.RB &&
+                                         player.Position != FantasyFootball.Web.Models.Position.WR &&
+                                         player.Position != FantasyFootball.Web.Models.Position.TE)
+                                    {
+                                        <input type="hidden" name="receptions" value="@player.Receptions" />
+                                        <input type="hidden" name="recYards" value="@player.RecYards" />
+                                        <input type="hidden" name="recTDs" value="@player.RecTDs" />
+                                    }
+                                    @if (player.Position == FantasyFootball.Web.Models.Position.K)
+                                    {
+                                        <input type="hidden" name="fumblesLost" value="0" />
+                                    }
+                                    @if (player.Position != FantasyFootball.Web.Models.Position.K)
+                                    {
+                                        <input type="hidden" name="fieldGoalsMade" value="@player.FieldGoalsMade" />
+                                        <input type="hidden" name="extraPointsMade" value="@player.ExtraPointsMade" />
+                                    }
+
+                                    <button type="submit" class="btn btn-primary btn-sm">Update @player.Name</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>
+
+@functions {
+    string GetTeamFullName(FantasyFootball.Web.Models.NflTeam team) => team switch
+    {
+        FantasyFootball.Web.Models.NflTeam.LAR => "Los Angeles Rams",
+        FantasyFootball.Web.Models.NflTeam.SEA => "Seattle Seahawks",
+        FantasyFootball.Web.Models.NflTeam.NE => "New England Patriots",
+        FantasyFootball.Web.Models.NflTeam.DEN => "Denver Broncos",
+        _ => team.ToString()
+    };
+
+    string GetPositionBadgeClass(FantasyFootball.Web.Models.Position pos) => pos switch
+    {
+        FantasyFootball.Web.Models.Position.QB => "bg-danger",
+        FantasyFootball.Web.Models.Position.RB => "bg-info",
+        FantasyFootball.Web.Models.Position.WR => "bg-primary",
+        FantasyFootball.Web.Models.Position.TE => "bg-warning text-dark",
+        FantasyFootball.Web.Models.Position.K => "bg-secondary",
+        _ => "bg-light text-dark"
+    };
+}
