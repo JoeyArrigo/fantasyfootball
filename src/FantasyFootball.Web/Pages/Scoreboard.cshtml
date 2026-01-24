@@ -90,6 +90,7 @@
                                         <th>Pos</th>
                                         <th>Player</th>
                                         <th>Team</th>
+                                        <th class="text-end">Proj</th>
                                         <th class="text-end">Pts</th>
                                     </tr>
                                 </thead>
@@ -124,6 +125,20 @@
                                                 else if (slotScore.Slot.NflDefense != null)
                                                 {
                                                     @GetTeamAbbr(slotScore.Slot.NflDefense.NflTeam)
+                                                }
+                                            </td>
+                                            <td class="text-end text-muted">
+                                                @if (slotScore.Slot.NflPlayer != null)
+                                                {
+                                                    @slotScore.Slot.NflPlayer.ProjectedPoints.ToString("F1")
+                                                }
+                                                else if (slotScore.Slot.NflDefense != null)
+                                                {
+                                                    @slotScore.Slot.NflDefense.ProjectedPoints.ToString("F1")
+                                                }
+                                                else
+                                                {
+                                                    <span>-</span>
                                                 }
                                             </td>
                                             <td class="text-end">@slotScore.Score.ToString("F1")</td>

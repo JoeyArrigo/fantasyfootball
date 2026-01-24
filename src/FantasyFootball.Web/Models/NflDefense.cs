@@ -11,4 +11,7 @@ public class NflDefense
     public int FumblesRecovered { get; set; }
     public int DefensiveTDs { get; set; }
     public int Safeties { get; set; }
+
+    // Projected points
+    public decimal ProjectedPoints { get; set; }
 }

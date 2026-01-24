@@ -59,6 +59,7 @@
                                     <th>Name</th>
                                     <th>Pos</th>
                                     <th>Team</th>
+                                    <th>Proj</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -69,6 +70,7 @@
                                         <td>@player.Name</td>
                                         <td><span class="badge bg-secondary">@player.Position</span></td>
                                         <td>@GetTeamAbbr(player.NflTeam)</td>
+                                        <td>@player.ProjectedPoints.ToString("F1")</td>
                                         <td>
                                             <button class="btn btn-sm btn-primary draft-btn"
                                                     data-player-id="@player.Id"
@@ -84,11 +86,19 @@
                         <!-- Defenses -->
                         <h6 class="mt-3">Defenses</h6>
                         <table class="table table-sm table-hover" id="defensesTable">
+                            <thead>
+                                <tr>
+                                    <th>Team</th>
+                                    <th>Proj</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
                             <tbody id="defensesList">
                                 @foreach (var defense in Model.AvailableDefenses)
                                 {
                                     <tr data-defense-id="@defense.Id">
                                         <td>@GetTeamFullName(defense.NflTeam) Defense</td>
+                                        <td>@defense.ProjectedPoints.ToString("F1")</td>
                                         <td>
                                             <button class="btn btn-sm btn-primary draft-defense-btn"
                                                     data-defense-id="@defense.Id"

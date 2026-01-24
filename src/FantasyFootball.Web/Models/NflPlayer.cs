@@ -27,4 +27,7 @@ public class NflPlayer
     // Kicker stats
     public int FieldGoalsMade { get; set; }
     public int ExtraPointsMade { get; set; }
+
+    // Projected points (PPR scoring)
+    public decimal ProjectedPoints { get; set; }
 }

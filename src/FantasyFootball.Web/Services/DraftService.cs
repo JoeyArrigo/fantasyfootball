@@ -23,8 +23,7 @@ public class DraftService
 
         return await _db.NflPlayers
             .Where(p => !draftedPlayerIds.Contains(p.Id))
-            .OrderBy(p => p.Position)
-            .ThenBy(p => p.Name)
+            .OrderByDescending(p => p.ProjectedPoints)
             .ToListAsync();
     }
 
@@ -37,6 +36,7 @@ public class DraftService
 
         return await _db.NflDefenses
             .Where(d => !draftedDefenseIds.Contains(d.Id))
+            .OrderByDescending(d => d.ProjectedPoints)
             .ToListAsync();
     }
 
