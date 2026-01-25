@@ -41,6 +41,9 @@ builder.Services.AddScoped<ScoringService>();
 builder.Services.Configure<LiveScoringOptions>(
     builder.Configuration.GetSection(LiveScoringOptions.SectionName));
 
+// Register SportsRadar HTTP client
+builder.Services.AddHttpClient<SportsRadarClient>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
