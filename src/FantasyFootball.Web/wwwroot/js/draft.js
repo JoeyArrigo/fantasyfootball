@@ -337,6 +337,8 @@ function getPickNumber(round, draftPosition, teamCount) {
 }
 
 // Position filtering
+const flexPositions = ['RB', 'WR', 'TE'];
+
 document.querySelectorAll('.position-filter').forEach(btn => {
     btn.addEventListener('click', () => {
         document.querySelectorAll('.position-filter').forEach(b => b.classList.remove('active'));
@@ -344,11 +346,11 @@ document.querySelectorAll('.position-filter').forEach(btn => {
 
         const position = btn.dataset.position;
         document.querySelectorAll('#playersList tr').forEach(row => {
-            if (position === 'ALL' || row.dataset.position === position) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
+            const rowPosition = row.dataset.position;
+            const showRow = position === 'ALL' ||
+                rowPosition === position ||
+                (position === 'FLEX' && flexPositions.includes(rowPosition));
+            row.style.display = showRow ? '' : 'none';
         });
 
         // Also toggle defense table visibility
