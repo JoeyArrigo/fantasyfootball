@@ -104,7 +104,7 @@
                                     {
                                         <tr>
                                             <td>
-                                                <span class="badge @GetPositionBadgeClass(slotScore.Slot.Position)">
+                                                <span class="badge" style="background-color: @GetPositionColor(slotScore.Slot.Position); color: #fff;">
                                                     @slotScore.Slot.Position
                                                 </span>
                                             </td>
@@ -203,15 +203,15 @@
         _ => team.ToString()
     };
 
-    string GetPositionBadgeClass(FantasyFootball.Web.Models.Position pos) => pos switch
+    string GetPositionColor(FantasyFootball.Web.Models.Position pos) => pos switch
     {
-        FantasyFootball.Web.Models.Position.QB => "bg-danger",
-        FantasyFootball.Web.Models.Position.RB => "bg-info",
-        FantasyFootball.Web.Models.Position.WR => "bg-primary",
-        FantasyFootball.Web.Models.Position.TE => "bg-warning text-dark",
-        FantasyFootball.Web.Models.Position.FLEX => "bg-success",
-        FantasyFootball.Web.Models.Position.K => "bg-secondary",
-        FantasyFootball.Web.Models.Position.DST => "bg-dark",
-        _ => "bg-light text-dark"
+        FantasyFootball.Web.Models.Position.QB => "#ff6b6b",
+        FantasyFootball.Web.Models.Position.RB => "#4ecdc4",
+        FantasyFootball.Web.Models.Position.WR => "#45b7d1",
+        FantasyFootball.Web.Models.Position.TE => "#f9ca24",
+        FantasyFootball.Web.Models.Position.FLEX => "#00b894",
+        FantasyFootball.Web.Models.Position.K => "#a29bfe",
+        FantasyFootball.Web.Models.Position.DST => "#fd79a8",
+        _ => "#6c757d"
     };
 }
