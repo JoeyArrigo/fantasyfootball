@@ -119,6 +119,9 @@ async function initializeConnection() {
         // Store draft order for calculating picks until turn
         window.draftOrder = JSON.parse(data.draftOrder);
 
+        // Rebuild draft board with randomized draft positions
+        updateDraftBoard(data.teams);
+
         currentPickerTeamId = data.currentPickerTeamId;
         updateCurrentPickInfo(data.currentPick, currentPickerTeamId);
         updateDraftButtons();
