@@ -38,8 +38,17 @@ builder.Services.AddScoped<DraftService>();
 builder.Services.AddScoped<ScoringService>();
 
 // Configure LiveScoring options
-builder.Services.Configure<LiveScoringOptions>(
-    builder.Configuration.GetSection(LiveScoringOptions.SectionName));
+builder.Services.Configure<LiveScoringOptions>(options =>
+{
+    builder.Configuration.GetSection(LiveScoringOptions.SectionName).Bind(options);
+
+    // Allow API key from SPORTRADAR_API_KEY environment variable
+    var envApiKey = Environment.GetEnvironmentVariable("SPORTRADAR_API_KEY");
+    if (!string.IsNullOrEmpty(envApiKey))
+    {
+        options.ApiKey = envApiKey;
+    }
+});
 
 // Register SportsRadar HTTP client
 builder.Services.AddHttpClient<SportsRadarClient>();
