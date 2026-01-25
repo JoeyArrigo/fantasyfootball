@@ -47,6 +47,9 @@ builder.Services.AddHttpClient<SportsRadarClient>();
 // Register StatsSyncService
 builder.Services.AddScoped<StatsSyncService>();
 
+// Register LiveScoringService as hosted service
+builder.Services.AddHostedService<LiveScoringService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
