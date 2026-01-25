@@ -14,4 +14,8 @@ public class NflDefense
 
     // Projected points
     public decimal ProjectedPoints { get; set; }
+
+    // Live scoring
+    public string TeamAlias { get; set; } = string.Empty;
+    public decimal FantasyPoints { get; set; }
 }

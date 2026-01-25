@@ -30,4 +30,8 @@ public class NflPlayer
 
     // Projected points (PPR scoring)
     public decimal ProjectedPoints { get; set; }
+
+    // Live scoring
+    public string? SportsRadarId { get; set; }
+    public decimal FantasyPoints { get; set; }
 }

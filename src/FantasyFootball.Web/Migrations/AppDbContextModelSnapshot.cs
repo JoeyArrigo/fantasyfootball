@@ -59,6 +59,9 @@ namespace FantasyFootball.Web.Migrations
                     b.Property<int>("DefensiveTDs")
                         .HasColumnType("int");
 
+                    b.Property<decimal>("FantasyPoints")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<int>("FumblesRecovered")
                         .HasColumnType("int");
 
@@ -80,6 +83,10 @@ namespace FantasyFootball.Web.Migrations
                     b.Property<int>("Safeties")
                         .HasColumnType("int");
 
+                    b.Property<string>("TeamAlias")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.ToTable("NflDefenses");
@@ -89,49 +96,57 @@ namespace FantasyFootball.Web.Migrations
                         {
                             Id = 1,
                             DefensiveTDs = 0,
+                            FantasyPoints = 0m,
                             FumblesRecovered = 0,
                             Interceptions = 0,
                             NflTeam = 2,
                             PointsAllowed = 0,
                             ProjectedPoints = 7.6m,
                             Sacks = 0,
-                            Safeties = 0
+                            Safeties = 0,
+                            TeamAlias = "NE"
                         },
                         new
                         {
                             Id = 2,
                             DefensiveTDs = 0,
+                            FantasyPoints = 0m,
                             FumblesRecovered = 0,
                             Interceptions = 0,
                             NflTeam = 3,
                             PointsAllowed = 0,
                             ProjectedPoints = 7.0m,
                             Sacks = 0,
-                            Safeties = 0
+                            Safeties = 0,
+                            TeamAlias = "DEN"
                         },
                         new
                         {
                             Id = 3,
                             DefensiveTDs = 0,
+                            FantasyPoints = 0m,
                             FumblesRecovered = 0,
                             Interceptions = 0,
                             NflTeam = 0,
                             PointsAllowed = 0,
                             ProjectedPoints = 5.5m,
                             Sacks = 0,
-                            Safeties = 0
+                            Safeties = 0,
+                            TeamAlias = "LA"
                         },
                         new
                         {
                             Id = 4,
                             DefensiveTDs = 0,
+                            FantasyPoints = 0m,
                             FumblesRecovered = 0,
                             Interceptions = 0,
                             NflTeam = 1,
                             PointsAllowed = 0,
                             ProjectedPoints = 5.2m,
                             Sacks = 0,
-                            Safeties = 0
+                            Safeties = 0,
+                            TeamAlias = "SEA"
                         });
                 });
 
@@ -145,6 +160,9 @@ namespace FantasyFootball.Web.Migrations
 
                     b.Property<int>("ExtraPointsMade")
                         .HasColumnType("int");
+
+                    b.Property<decimal>("FantasyPoints")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("FieldGoalsMade")
                         .HasColumnType("int");
@@ -189,6 +207,9 @@ namespace FantasyFootball.Web.Migrations
                     b.Property<int>("RushYards")
                         .HasColumnType("int");
 
+                    b.Property<string>("SportsRadarId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.ToTable("NflPlayers");
@@ -198,6 +219,7 @@ namespace FantasyFootball.Web.Migrations
                         {
                             Id = 1,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -211,12 +233,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "6215db71-1e13-4c62-8f14-2005d33dee47"
                         },
                         new
                         {
                             Id = 2,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -230,12 +254,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "111be44d-7bc2-4cad-934d-c9e946293b2f"
                         },
                         new
                         {
                             Id = 3,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -249,12 +275,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "22ee9bac-a64c-4d44-94fc-51d775465b3b"
                         },
                         new
                         {
                             Id = 4,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -268,12 +296,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "d0c0630e-8925-4b81-a32b-e4146d95f01f"
                         },
                         new
                         {
                             Id = 5,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -287,12 +317,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "ade43b1a-0601-4672-83b6-d246bc066a19"
                         },
                         new
                         {
                             Id = 6,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -306,12 +338,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "13d826c5-9b22-4e0a-a877-02d8c84c546b"
                         },
                         new
                         {
                             Id = 7,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -325,12 +359,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "fc6dbb83-b2b1-4962-b793-e79b2378b525"
                         },
                         new
                         {
                             Id = 8,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -344,12 +380,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "e7d6ae25-bf15-4660-8b37-c37716551de3"
                         },
                         new
                         {
                             Id = 9,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -363,12 +401,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "19d44771-8f1d-4127-9b7d-230da137f15d"
                         },
                         new
                         {
                             Id = 10,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -382,12 +422,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "6260e78a-64e2-4f7e-9bf8-39948a17a370"
                         },
                         new
                         {
                             Id = 11,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -407,6 +449,7 @@ namespace FantasyFootball.Web.Migrations
                         {
                             Id = 12,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -420,12 +463,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "a1c40664-b265-4083-aad2-54b4c734f2c5"
                         },
                         new
                         {
                             Id = 13,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -439,12 +484,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "b55ae5ba-593f-4560-9cab-14e10698e01d"
                         },
                         new
                         {
                             Id = 14,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -458,12 +505,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "705899da-3c20-4bc3-b5d0-2e6e40655131"
                         },
                         new
                         {
                             Id = 15,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -477,12 +526,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "9c054866-5e6c-460b-9af3-ebf91e7d0a3e"
                         },
                         new
                         {
                             Id = 16,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -496,12 +547,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "e96127b4-d381-43d4-b0ae-8790c706756f"
                         },
                         new
                         {
                             Id = 17,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -515,12 +568,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "0d9788e6-03ee-416d-8ba2-deb57037d209"
                         },
                         new
                         {
                             Id = 18,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -534,12 +589,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "2858209e-4aa7-4539-9901-99a4d881229c"
                         },
                         new
                         {
                             Id = 19,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -553,12 +610,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "7af4c94b-529b-4403-ab66-2bfed3fcf0c7"
                         },
                         new
                         {
                             Id = 20,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -572,12 +631,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "2806e915-c46f-492f-8a29-71d3a85e5620"
                         },
                         new
                         {
                             Id = 21,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -591,12 +652,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "c4cf84d0-6022-4ac1-a9ba-85587921c53f"
                         },
                         new
                         {
                             Id = 22,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -610,12 +673,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "663ada70-0717-11ef-94de-1b2fbd1e412b"
                         },
                         new
                         {
                             Id = 23,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -629,12 +694,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "80dce1ba-c997-47e6-a37e-e92fefcbdc1b"
                         },
                         new
                         {
                             Id = 24,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -648,12 +715,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "1ea7affb-e5e7-491a-aaa3-55e200b2eb48"
                         },
                         new
                         {
                             Id = 25,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -667,12 +736,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "e1ecc660-cc9f-11ec-952e-a10f2c98fc4d"
                         },
                         new
                         {
                             Id = 26,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -686,12 +757,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "93ba1da2-3679-4ddc-9687-0802349f9ee2"
                         },
                         new
                         {
                             Id = 27,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -705,12 +778,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "e21365af-8d66-416e-b0a5-8816d18fcfd9"
                         },
                         new
                         {
                             Id = 28,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -724,12 +799,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "0df7912d-9e81-47ea-b4f7-d04986df4ee8"
                         },
                         new
                         {
                             Id = 29,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -743,12 +820,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "60b4ded0-f321-11ed-ab27-e38fa04fd6c0"
                         },
                         new
                         {
                             Id = 30,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -762,12 +841,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "7cc58a3b-157a-4f43-a7de-5bc403f9ce6b"
                         },
                         new
                         {
                             Id = 31,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -781,12 +862,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "fcd780e6-6d43-4c2e-b740-59ae09911345"
                         },
                         new
                         {
                             Id = 32,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -800,12 +883,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "b7f930af-ddd2-4a48-9617-96bda81b0334"
                         },
                         new
                         {
                             Id = 33,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -819,12 +904,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "962496d4-9ffa-471b-8dd2-fc5e60fee84b"
                         },
                         new
                         {
                             Id = 34,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -844,6 +931,7 @@ namespace FantasyFootball.Web.Migrations
                         {
                             Id = 35,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -857,12 +945,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "fdfc7b8e-a202-4459-91f8-be6e053e5d29"
                         },
                         new
                         {
                             Id = 36,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -876,12 +966,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "3aa9330e-5201-4e99-ba55-0102f76bfe05"
                         },
                         new
                         {
                             Id = 37,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -895,12 +987,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "90c2a93f-d837-4e1b-b57c-56648903a8db"
                         },
                         new
                         {
                             Id = 38,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -914,12 +1008,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "ccb6d700-ac74-4f6b-9f86-d1aa74d0c318"
                         },
                         new
                         {
                             Id = 39,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -939,6 +1035,7 @@ namespace FantasyFootball.Web.Migrations
                         {
                             Id = 40,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -952,12 +1049,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "e62678b9-9816-420f-bf86-398e7fea7063"
                         },
                         new
                         {
                             Id = 41,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -971,12 +1070,14 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "4e14183b-f974-4745-9d7f-8f5eb2a92a7d"
                         },
                         new
                         {
                             Id = 42,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -996,6 +1097,7 @@ namespace FantasyFootball.Web.Migrations
                         {
                             Id = 43,
                             ExtraPointsMade = 0,
+                            FantasyPoints = 0m,
                             FieldGoalsMade = 0,
                             FumblesLost = 0,
                             Interceptions = 0,
@@ -1009,7 +1111,8 @@ namespace FantasyFootball.Web.Migrations
                             RecYards = 0,
                             Receptions = 0,
                             RushTDs = 0,
-                            RushYards = 0
+                            RushYards = 0,
+                            SportsRadarId = "7d80dd50-e9f5-11ed-9c34-3f26f2e7ed88"
                         });
                 });
 
