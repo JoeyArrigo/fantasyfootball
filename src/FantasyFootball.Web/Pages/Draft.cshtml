@@ -90,7 +90,7 @@
                                 {
                                     <tr data-player-id="@player.Id" data-position="@player.Position">
                                         <td>@player.Name</td>
-                                        <td><span class="badge bg-secondary">@player.Position</span></td>
+                                        <td><span class="badge" style="background-color: @GetPositionColor(player.Position.ToString()); color: #fff;">@player.Position</span></td>
                                         <td>@GetTeamAbbr(player.NflTeam)</td>
                                         <td>@player.ProjectedPoints.ToString("F1")</td>
                                         <td>
@@ -147,43 +147,43 @@
                         <div class="row" id="myRoster">
                             <div class="col-auto">
                                 <div class="roster-slot border rounded p-2 text-center" data-slot="QB" style="width: 100px;">
-                                    <div class="slot-label text-muted small">QB</div>
+                                    <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("QB"); color: #fff;">QB</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
                                 <div class="roster-slot border rounded p-2 text-center" data-slot="RB" style="width: 100px;">
-                                    <div class="slot-label text-muted small">RB</div>
+                                    <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("RB"); color: #fff;">RB</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
                                 <div class="roster-slot border rounded p-2 text-center" data-slot="WR" style="width: 100px;">
-                                    <div class="slot-label text-muted small">WR</div>
+                                    <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("WR"); color: #fff;">WR</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
                                 <div class="roster-slot border rounded p-2 text-center" data-slot="TE" style="width: 100px;">
-                                    <div class="slot-label text-muted small">TE</div>
+                                    <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("TE"); color: #fff;">TE</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
                                 <div class="roster-slot border rounded p-2 text-center" data-slot="FLEX" style="width: 100px;">
-                                    <div class="slot-label text-muted small">FLEX</div>
+                                    <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("FLEX"); color: #fff;">FLEX</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
                                 <div class="roster-slot border rounded p-2 text-center" data-slot="K" style="width: 100px;">
-                                    <div class="slot-label text-muted small">K</div>
+                                    <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("K"); color: #fff;">K</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
                                 <div class="roster-slot border rounded p-2 text-center" data-slot="DST" style="width: 100px;">
-                                    <div class="slot-label text-muted small">DST</div>
+                                    <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("DST"); color: #fff;">DST</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
@@ -302,4 +302,16 @@
         int basePickInRound = isReverseRound ? (teamCount - draftPosition + 1) : draftPosition;
         return (round - 1) * teamCount + basePickInRound;
     }
+
+    string GetPositionColor(string position) => position switch
+    {
+        "QB" => "#ff6b6b",
+        "RB" => "#4ecdc4",
+        "WR" => "#45b7d1",
+        "TE" => "#f9ca24",
+        "K" => "#a29bfe",
+        "DST" => "#fd79a8",
+        "FLEX" => "#00b894",
+        _ => "#6c757d"
+    };
 }
