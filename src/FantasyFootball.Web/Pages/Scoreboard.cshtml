@@ -36,6 +36,7 @@
                         <tr>
                             <th>Rank</th>
                             <th>Team</th>
+                            <th class="text-end">Projected</th>
                             <th class="text-end">Total Points</th>
                         </tr>
                     </thead>
@@ -63,6 +64,7 @@
                                     }
                                 </td>
                                 <td><strong>@teamScore.Team.UserName</strong></td>
+                                <td class="text-end text-muted">@teamScore.TotalProjected.ToString("F1")</td>
                                 <td class="text-end"><strong>@teamScore.TotalScore.ToString("F1")</strong></td>
                             </tr>
                             rank++;
@@ -81,7 +83,10 @@
                     <div class="card">
                         <div class="card-header d-flex justify-content-between align-items-center">
                             <h5 class="mb-0">@teamScore.Team.UserName</h5>
-                            <span id="team-score-@teamScore.Team.Id" class="badge bg-primary fs-6">@teamScore.TotalScore.ToString("F1") pts</span>
+                            <div>
+                                <span class="badge bg-secondary fs-6 me-1">Proj: @teamScore.TotalProjected.ToString("F1")</span>
+                                <span id="team-score-@teamScore.Team.Id" class="badge bg-primary fs-6">@teamScore.TotalScore.ToString("F1") pts</span>
+                            </div>
                         </div>
                         <div class="card-body p-0">
                             <table class="table table-sm mb-0">

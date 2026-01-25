@@ -25,6 +25,7 @@ public class ScoreboardModel : PageModel
     {
         public required Team Team { get; set; }
         public decimal TotalScore { get; set; }
+        public decimal TotalProjected { get; set; }
         public List<RosterSlotScore> RosterSlots { get; set; } = [];
     }
 
@@ -68,14 +69,17 @@ public class ScoreboardModel : PageModel
             foreach (var slot in rosterSlots)
             {
                 decimal slotScore = 0;
+                decimal slotProjected = 0;
 
                 if (slot.NflPlayer != null)
                 {
                     slotScore = _scoringService.CalculatePlayerScore(slot.NflPlayer);
+                    slotProjected = slot.NflPlayer.ProjectedPoints;
                 }
                 else if (slot.NflDefense != null)
                 {
                     slotScore = _scoringService.CalculateDefenseScore(slot.NflDefense);
+                    slotProjected = slot.NflDefense.ProjectedPoints;
                 }
 
                 teamScore.RosterSlots.Add(new RosterSlotScore
@@ -85,6 +89,7 @@ public class ScoreboardModel : PageModel
                 });
 
                 teamScore.TotalScore += slotScore;
+                teamScore.TotalProjected += slotProjected;
             }
 
             Standings.Add(teamScore);
