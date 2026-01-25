@@ -64,6 +64,16 @@ function updateStandings(standings) {
         if (scoreEl) {
             scoreEl.textContent = team.totalScore.toFixed(1) + ' pts';
         }
+
+        // Update individual player scores
+        if (team.roster) {
+            team.roster.forEach(slot => {
+                const cell = document.getElementById(`slot-score-${slot.slotId}`);
+                if (cell) {
+                    cell.textContent = slot.score.toFixed(1);
+                }
+            });
+        }
     });
 }
 
