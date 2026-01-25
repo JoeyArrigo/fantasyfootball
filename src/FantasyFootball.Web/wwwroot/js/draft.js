@@ -26,6 +26,63 @@ const positionColors = {
     'FLEX': '#00b894'  // Green
 };
 
+// Initialize state from server-provided data (runs before SignalR connects)
+function hydrateFromServerState() {
+    if (typeof draftState === 'undefined') return;
+
+    // Store draft order for calculating picks until turn
+    if (draftState.draftOrder && draftState.draftOrder.length > 0) {
+        window.draftOrder = draftState.draftOrder;
+    }
+
+    // Hydrate the draft board with existing picks
+    if (draftState.allPicks && draftState.allPicks.length > 0) {
+        draftState.allPicks.forEach(pick => {
+            const pickCell = document.getElementById(`pick-${pick.pickNumber}`);
+            if (pickCell) {
+                const isDefense = pick.defenseTeam != null;
+                const displayName = isDefense ? `${pick.defenseTeam} DEF` : pick.playerName;
+                const slotPos = pick.slotPosition;
+                const color = positionColors[slotPos] || '#6c757d';
+
+                pickCell.innerHTML = `<strong>${displayName}</strong><br><small>${slotPos}</small>`;
+                pickCell.style.backgroundColor = color;
+                pickCell.style.color = '#fff';
+            }
+        });
+    }
+
+    // Hydrate current team's roster
+    if (draftState.myRoster && draftState.myRoster.length > 0) {
+        draftState.myRoster.forEach(slot => {
+            const rosterSlot = document.querySelector(`.roster-slot[data-slot="${slot.position}"]`);
+            if (rosterSlot && slot.playerName) {
+                rosterSlot.querySelector('.slot-player').textContent = slot.playerName;
+                rosterSlot.classList.add('bg-success', 'text-white');
+                filledSlots.add(slot.position);
+            }
+        });
+    }
+
+    // Set current picker and update UI if draft is in progress
+    if (draftState.draftStarted && !draftState.draftComplete) {
+        currentPickerTeamId = draftState.currentPickerTeamId;
+        updateCurrentPickInfo(draftState.currentPick, currentPickerTeamId);
+        updateDraftButtons();
+    }
+
+    // If draft is complete, clear the pick info and disable buttons
+    if (draftState.draftComplete) {
+        document.getElementById('currentPickInfo').textContent = '';
+        // Disable all draft buttons
+        document.querySelectorAll('.draft-btn, .draft-defense-btn').forEach(btn => {
+            btn.disabled = true;
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-secondary');
+        });
+    }
+}
+
 // Initialize SignalR connection
 async function initializeConnection() {
     connection = new signalR.HubConnectionBuilder()
@@ -44,8 +101,11 @@ async function initializeConnection() {
             teamList.appendChild(li);
         });
 
-        // Update draft board to include all teams
-        updateDraftBoard(data.teams);
+        // Only update draft board structure if draft hasn't started yet
+        // (otherwise we'd clear the hydrated picks)
+        if (typeof draftState === 'undefined' || !draftState.draftStarted) {
+            updateDraftBoard(data.teams);
+        }
     });
 
     // Handle draft started
@@ -388,4 +448,10 @@ async function makeDefensePick(defenseId) {
 }
 
 // Initialize on page load
-document.addEventListener('DOMContentLoaded', initializeConnection);
+document.addEventListener('DOMContentLoaded', () => {
+    // First, hydrate UI from server-provided state (source of truth)
+    hydrateFromServerState();
+
+    // Then connect to SignalR for real-time updates
+    initializeConnection();
+});

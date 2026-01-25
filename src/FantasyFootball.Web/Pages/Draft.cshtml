@@ -8,7 +8,21 @@
     <div class="row mb-3">
         <div class="col">
             <h2>Draft Room - @Model.CurrentTeam?.UserName</h2>
-            <span id="draftStatus" class="badge bg-secondary">Waiting...</span>
+            @{
+                var statusText = "Waiting...";
+                var statusClass = "bg-secondary";
+                if (Model.League?.DraftComplete == true)
+                {
+                    statusText = "Draft Complete";
+                    statusClass = "bg-primary";
+                }
+                else if (Model.League?.DraftStarted == true)
+                {
+                    statusText = "Draft In Progress";
+                    statusClass = "bg-success";
+                }
+            }
+            <span id="draftStatus" class="badge @statusClass">@statusText</span>
             <span id="currentPickInfo" class="ms-2"></span>
         </div>
         <div class="col-auto">
@@ -18,7 +32,7 @@
         </div>
     </div>
 
-    <!-- Waiting State -->
+    <!-- Waiting State - shown when draft hasn't started -->
     <div id="waitingState" class="@(Model.League?.DraftStarted == true ? "d-none" : "")">
         <div class="alert alert-info">
             <h4>Waiting for players...</h4>
@@ -34,10 +48,10 @@
         </ul>
     </div>
 
-    <!-- Draft State -->
+    <!-- Draft State - shown when draft is in progress OR complete (to show board/roster) -->
     <div id="draftState" class="@(Model.League?.DraftStarted == true ? "" : "d-none")">
         <!-- Draft Complete Alert (shown inline when draft ends) -->
-        <div id="draftCompleteInline" class="d-none mb-3">
+        <div id="draftCompleteInline" class="@(Model.League?.DraftComplete == true ? "" : "d-none") mb-3">
             <div class="alert alert-success">
                 <h4>Draft Complete!</h4>
                 <p>All picks have been made. Head to the scoreboard to see standings.</p>
@@ -45,8 +59,8 @@
             </div>
         </div>
         <div class="row">
-            <!-- Available Players Panel -->
-            <div class="col-md-5" id="availablePlayersPanel">
+            <!-- Available Players Panel - hidden when draft is complete -->
+            <div class="@(Model.League?.DraftComplete == true ? "d-none" : "col-md-5")" id="availablePlayersPanel">
                 <div class="card">
                     <div class="card-header">
                         <h5 class="mb-0">Available Players</h5>
@@ -122,8 +136,8 @@
                 </div>
             </div>
 
-            <!-- Right Panel -->
-            <div class="col-md-7" id="rosterAndBoardPanel">
+            <!-- Right Panel - full width when draft is complete -->
+            <div class="@(Model.League?.DraftComplete == true ? "col-12" : "col-md-7")" id="rosterAndBoardPanel">
                 <!-- Your Roster (moved above draft board) -->
                 <div class="card mb-3">
                     <div class="card-header">
@@ -182,7 +196,7 @@
                     <div class="card-header">
                         <h5 class="mb-0">Draft Board</h5>
                     </div>
-                    <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                    <div class="card-body" style="overflow-y: auto;">
                         <table class="table table-sm table-bordered">
                             <thead>
                                 <tr>
@@ -247,6 +261,17 @@
         const leagueId = @(Model.League?.Id ?? 0);
         const currentTeamId = '@Model.CurrentTeam?.Id';
         const currentTeamName = '@Model.CurrentTeam?.UserName';
+
+        // Hydration data from server - this is the source of truth
+        const draftState = {
+            draftStarted: @Json.Serialize(Model.League?.DraftStarted ?? false),
+            draftComplete: @Json.Serialize(Model.League?.DraftComplete ?? false),
+            currentPick: @(Model.League?.CurrentPick ?? 1),
+            currentPickerTeamId: '@Model.CurrentPickerTeamId',
+            draftOrder: @Html.Raw(Model.League?.DraftOrder ?? "[]"),
+            allPicks: @Json.Serialize(Model.AllPicks),
+            myRoster: @Json.Serialize(Model.MyRoster)
+        };
     </script>
     <script src="~/js/draft.js"></script>
 }
