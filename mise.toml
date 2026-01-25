@@ -1,3 +1,6 @@
 [tools]
 azure-cli = "latest"
 dotnet = "8"
+
+[env]
+_.file = ".env"
