@@ -39,12 +39,28 @@ public class ScoreboardHub : Hub
 
         foreach (var team in league.Teams)
         {
-            var score = await _scoringService.CalculateTeamScoreAsync(team.Id);
+            var rosterSlots = await _db.RosterSlots
+                .Include(rs => rs.NflPlayer)
+                .Include(rs => rs.NflDefense)
+                .Where(rs => rs.TeamId == team.Id)
+                .ToListAsync();
+
+            var roster = rosterSlots.Select(slot => new
+            {
+                slotId = slot.Id,
+                position = slot.Position.ToString(),
+                playerName = slot.NflPlayer?.Name ?? slot.NflDefense?.NflTeam.ToString() + " DST",
+                score = slot.NflPlayer?.FantasyPoints ?? slot.NflDefense?.FantasyPoints ?? 0m
+            }).ToList();
+
+            var totalScore = roster.Sum(r => r.score);
+
             standings.Add(new
             {
                 teamId = team.Id,
                 teamName = team.UserName,
-                totalScore = score
+                totalScore,
+                roster
             });
         }
 
