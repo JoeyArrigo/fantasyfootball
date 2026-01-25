@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using FantasyFootball.Web.Configuration;
 using FantasyFootball.Web.Data;
 using FantasyFootball.Web.Models;
 using FantasyFootball.Web.Services;
@@ -35,6 +36,10 @@ builder.Services.ConfigureApplicationCookie(options =>
 // Register services
 builder.Services.AddScoped<DraftService>();
 builder.Services.AddScoped<ScoringService>();
+
+// Configure LiveScoring options
+builder.Services.Configure<LiveScoringOptions>(
+    builder.Configuration.GetSection(LiveScoringOptions.SectionName));
 
 var app = builder.Build();
 
