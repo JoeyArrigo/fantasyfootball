@@ -4,6 +4,32 @@
     ViewData["Title"] = "Draft Room";
 }
 
+<style>
+    #myRoster {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+    #myRoster .col-auto {
+        display: flex;
+    }
+    .roster-slot {
+        display: flex;
+        flex-direction: column;
+        min-height: 70px;
+        width: 100px;
+    }
+    .roster-slot .slot-player {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        line-height: 1.2;
+        word-break: break-word;
+    }
+</style>
+
 <div class="container-fluid">
     <div class="row mb-3">
         <div class="col">
@@ -147,43 +173,43 @@
                     <div class="card-body">
                         <div class="row" id="myRoster">
                             <div class="col-auto">
-                                <div class="roster-slot border rounded p-2 text-center" data-slot="QB" style="width: 100px;">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="QB" >
                                     <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("QB"); color: #fff;">QB</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
-                                <div class="roster-slot border rounded p-2 text-center" data-slot="RB" style="width: 100px;">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="RB" >
                                     <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("RB"); color: #fff;">RB</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
-                                <div class="roster-slot border rounded p-2 text-center" data-slot="WR" style="width: 100px;">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="WR" >
                                     <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("WR"); color: #fff;">WR</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
-                                <div class="roster-slot border rounded p-2 text-center" data-slot="TE" style="width: 100px;">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="TE" >
                                     <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("TE"); color: #fff;">TE</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
-                                <div class="roster-slot border rounded p-2 text-center" data-slot="FLEX" style="width: 100px;">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="FLEX" >
                                     <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("FLEX"); color: #fff;">FLEX</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
-                                <div class="roster-slot border rounded p-2 text-center" data-slot="K" style="width: 100px;">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="K" >
                                     <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("K"); color: #fff;">K</span></div>
                                     <div class="slot-player">-</div>
                                 </div>
                             </div>
                             <div class="col-auto">
-                                <div class="roster-slot border rounded p-2 text-center" data-slot="DST" style="width: 100px;">
+                                <div class="roster-slot border rounded p-2 text-center" data-slot="DST" >
                                     <div class="slot-label small"><span class="badge" style="background-color: @GetPositionColor("DST"); color: #fff;">DST</span></div>
                                     <div class="slot-player">-</div>
                                 </div>

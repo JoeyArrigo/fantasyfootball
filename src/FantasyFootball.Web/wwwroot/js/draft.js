@@ -58,7 +58,9 @@ function hydrateFromServerState() {
             const rosterSlot = document.querySelector(`.roster-slot[data-slot="${slot.position}"]`);
             if (rosterSlot && slot.playerName) {
                 rosterSlot.querySelector('.slot-player').textContent = slot.playerName;
-                rosterSlot.classList.add('bg-success', 'text-white');
+                const color = positionColors[slot.position] || '#6c757d';
+                rosterSlot.style.backgroundColor = color;
+                rosterSlot.classList.add('text-white');
                 filledSlots.add(slot.position);
             }
         });
@@ -149,7 +151,9 @@ async function initializeConnection() {
             const slot = document.querySelector(`.roster-slot[data-slot="${data.slotPosition}"]`);
             if (slot) {
                 slot.querySelector('.slot-player').textContent = data.player.name;
-                slot.classList.add('bg-success', 'text-white');
+                const color = positionColors[data.slotPosition] || '#6c757d';
+                slot.style.backgroundColor = color;
+                slot.classList.add('text-white');
             }
             filledSlots.add(data.slotPosition);
         }
@@ -186,7 +190,8 @@ async function initializeConnection() {
             if (slot) {
                 const teamName = nflTeamMap[data.defense.nflTeam] || data.defense.nflTeam;
                 slot.querySelector('.slot-player').textContent = `${teamName} DEF`;
-                slot.classList.add('bg-success', 'text-white');
+                slot.style.backgroundColor = positionColors['DST'];
+                slot.classList.add('text-white');
             }
             filledSlots.add('DST');
         }
