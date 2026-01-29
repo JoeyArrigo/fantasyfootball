@@ -111,15 +111,22 @@ public class LiveScoringService : BackgroundService
 
         if (league == null) return;
 
+        // Fetch all roster slots for the league in one query (avoids N+1)
+        var allRosterSlots = await db.RosterSlots
+            .Include(rs => rs.NflPlayer)
+            .Include(rs => rs.NflDefense)
+            .Where(rs => rs.Team.LeagueId == leagueId)
+            .ToListAsync();
+
+        var slotsByTeam = allRosterSlots
+            .GroupBy(rs => rs.TeamId)
+            .ToDictionary(g => g.Key, g => g.ToList());
+
         var standings = new List<object>();
 
         foreach (var team in league.Teams)
         {
-            var rosterSlots = await db.RosterSlots
-                .Include(rs => rs.NflPlayer)
-                .Include(rs => rs.NflDefense)
-                .Where(rs => rs.TeamId == team.Id)
-                .ToListAsync();
+            var rosterSlots = slotsByTeam.GetValueOrDefault(team.Id) ?? [];
 
             var roster = rosterSlots.Select(slot => new
             {
