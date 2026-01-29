@@ -9,6 +9,9 @@ public class DraftService
 {
     private readonly AppDbContext _db;
 
+    // Roster: QB, RB, WR, TE, FLEX, K, DST
+    private const int RosterSlotsPerTeam = 7;
+
     public DraftService(AppDbContext db)
     {
         _db = db;
@@ -93,8 +96,9 @@ public class DraftService
         _db.RosterSlots.Add(rosterSlot);
         league.CurrentPick++;
 
-        // Check if draft is complete (4 teams × 7 picks = 28)
-        if (league.CurrentPick > 28)
+        // Check if draft is complete
+        var teamCount = JsonSerializer.Deserialize<List<string>>(league.DraftOrder)?.Count ?? 0;
+        if (league.CurrentPick > teamCount * RosterSlotsPerTeam)
         {
             league.DraftComplete = true;
         }
@@ -139,7 +143,8 @@ public class DraftService
         _db.RosterSlots.Add(rosterSlot);
         league.CurrentPick++;
 
-        if (league.CurrentPick > 28)
+        var teamCount = JsonSerializer.Deserialize<List<string>>(league.DraftOrder)?.Count ?? 0;
+        if (league.CurrentPick > teamCount * RosterSlotsPerTeam)
         {
             league.DraftComplete = true;
         }

@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using FantasyFootball.Web.Configuration;
 using FantasyFootball.Web.Data;
 using FantasyFootball.Web.Hubs;
+using FantasyFootball.Web.Models;
 
 namespace FantasyFootball.Web.Services;
 
@@ -111,37 +112,37 @@ public class LiveScoringService : BackgroundService
 
         if (league == null) return;
 
-        var standings = new List<object>();
+        // Fetch all roster slots for the league in one query (avoids N+1)
+        var allRosterSlots = await db.RosterSlots
+            .Include(rs => rs.NflPlayer)
+            .Include(rs => rs.NflDefense)
+            .Where(rs => rs.Team.LeagueId == leagueId)
+            .ToListAsync();
+
+        var slotsByTeam = allRosterSlots
+            .GroupBy(rs => rs.TeamId)
+            .ToDictionary(g => g.Key, g => g.ToList());
+
+        var standings = new List<TeamStandingDto>();
 
         foreach (var team in league.Teams)
         {
-            var rosterSlots = await db.RosterSlots
-                .Include(rs => rs.NflPlayer)
-                .Include(rs => rs.NflDefense)
-                .Where(rs => rs.TeamId == team.Id)
-                .ToListAsync();
+            var rosterSlots = slotsByTeam.GetValueOrDefault(team.Id) ?? [];
 
-            var roster = rosterSlots.Select(slot => new
-            {
-                slotId = slot.Id,
-                position = slot.Position.ToString(),
-                playerName = slot.NflPlayer?.Name ?? slot.NflDefense?.NflTeam.ToString() + " DST",
-                score = slot.NflPlayer?.FantasyPoints ?? slot.NflDefense?.FantasyPoints ?? 0m
-            }).ToList();
+            var roster = rosterSlots.Select(slot => new RosterSlotDto(
+                slot.Id,
+                slot.Position.ToString(),
+                slot.NflPlayer?.Name ?? (slot.NflDefense != null ? $"{slot.NflDefense.NflTeam} DST" : "Empty"),
+                slot.NflPlayer?.FantasyPoints ?? slot.NflDefense?.FantasyPoints ?? 0m
+            )).ToList();
 
             var totalScore = roster.Sum(r => r.score);
 
-            standings.Add(new
-            {
-                teamId = team.Id,
-                teamName = team.UserName,
-                totalScore,
-                roster
-            });
+            standings.Add(new TeamStandingDto(team.Id, team.UserName ?? "Unknown", totalScore, roster));
         }
 
         standings = standings
-            .OrderByDescending(s => ((dynamic)s).totalScore)
+            .OrderByDescending(s => s.totalScore)
             .ToList();
 
         await _hubContext.Clients.Group($"league-{leagueId}").SendAsync("ScoreUpdate", standings);

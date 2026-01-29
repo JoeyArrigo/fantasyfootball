@@ -116,9 +116,4 @@ public class DraftHub : Hub
             DraftComplete = league.DraftComplete
         });
     }
-
-    public override async Task OnDisconnectedAsync(Exception? exception)
-    {
-        await base.OnDisconnectedAsync(exception);
-    }
 }
