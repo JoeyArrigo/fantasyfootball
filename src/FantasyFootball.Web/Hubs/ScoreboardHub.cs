@@ -49,7 +49,7 @@ public class ScoreboardHub : Hub
             {
                 slotId = slot.Id,
                 position = slot.Position.ToString(),
-                playerName = slot.NflPlayer?.Name ?? slot.NflDefense?.NflTeam.ToString() + " DST",
+                playerName = slot.NflPlayer?.Name ?? (slot.NflDefense != null ? $"{slot.NflDefense.NflTeam} DST" : "Empty"),
                 score = slot.NflPlayer?.FantasyPoints ?? slot.NflDefense?.FantasyPoints ?? 0m
             }).ToList();
 
