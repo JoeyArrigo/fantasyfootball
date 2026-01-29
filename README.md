@@ -2,6 +2,8 @@
 
 A real-time fantasy football application with snake draft functionality and live scoring updates via SignalR.
 
+The idea behind this app was to build something I could play with my out-of-state family members while they were stuck inside due to the snowstorm last weekend (January 25, 2026). It also gave me a deadline to have something working and deployed, and some guardrails to constrain the open-ended problem of what to build.
+
 ## Features
 
 - **User Authentication** - Simple team registration and login via ASP.NET Identity
@@ -119,17 +121,19 @@ tests/FantasyFootball.Tests/
 - **Extract service interfaces** - Register `IDraftService`, `IScoringService`, etc. for better testability and dependency injection
 - **Consolidate DTOs** - Move scattered DTO classes from page models to a dedicated `Models/Dtos` folder
 - **Add result types to StartDraftAsync** - Currently returns silently on failure; should return a result indicating success/failure
+- Upgrade to .NET 10 before November 2026
 
 ### Code Quality
 
 - **Reduce duplication in DraftService** - `MakePickAsync` and `MakeDefensePickAsync` share validation logic that could be extracted
 - **Handle duplicate player names** - `StatsSyncService` uses player name as dictionary key; could fail if two players share a name
-- **Strengthen password policy** - Current policy allows 4-character passwords with no complexity requirements
+- **Strengthen password policy** - Current policy allows 4-character passwords with no complexity requirements.
 
 ### Features
 
+- Support for weeks other that 2025/2026 Conference Championship Weekend.
 - Support for leagues with different team counts (currently optimized for 4 teams)
-- Trade functionality between teams
-- Waiver wire / free agent pickups
-- Historical stats and season archives
+- Modern JS frontend (Angular) 
 - Mobile-responsive UI improvements
+- Sort team rosters by player position (instead of draft order)
+- Optional filter for draft available players list that hides players if there are no open roster spots for their position.
