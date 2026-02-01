@@ -108,6 +108,7 @@ import { PositionBadgeComponent } from '../components/position-badge.component';
                 <mat-card-title>{{ team.teamName }}</mat-card-title>
                 <mat-card-subtitle>
                   <span class="total-score">{{ team.totalScore | number:'1.1-1' }} pts</span>
+                  <span class="total-projected">({{ team.totalProjectedPoints | number:'1.1-1' }} proj)</span>
                 </mat-card-subtitle>
               </mat-card-header>
               <mat-card-content>
@@ -122,6 +123,18 @@ import { PositionBadgeComponent } from '../components/position-badge.component';
                   <ng-container matColumnDef="player">
                     <th mat-header-cell *matHeaderCellDef>Player</th>
                     <td mat-cell *matCellDef="let slot">{{ slot.playerName }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="team">
+                    <th mat-header-cell *matHeaderCellDef>Team</th>
+                    <td mat-cell *matCellDef="let slot">{{ slot.nflTeam }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="projected">
+                    <th mat-header-cell *matHeaderCellDef class="text-right">Proj</th>
+                    <td mat-cell *matCellDef="let slot" class="text-right">
+                      {{ slot.projectedPoints | number:'1.1-1' }}
+                    </td>
                   </ng-container>
 
                   <ng-container matColumnDef="score">
@@ -220,6 +233,12 @@ import { PositionBadgeComponent } from '../components/position-badge.component';
       color: #1976d2;
     }
 
+    .total-projected {
+      font-size: 0.9rem;
+      color: #666;
+      margin-left: 0.5rem;
+    }
+
     .roster-table {
       width: 100%;
     }
@@ -234,7 +253,7 @@ export class ScoreboardPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
 
   readonly standingsColumns = ['rank', 'team', 'score'];
-  readonly rosterColumns = ['position', 'player', 'score'];
+  readonly rosterColumns = ['position', 'player', 'team', 'projected', 'score'];
 
   private leagueId: number | null = null;
 

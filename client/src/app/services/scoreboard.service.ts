@@ -2,16 +2,19 @@ import { Injectable, signal, inject } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
 
 export interface RosterSlotScore {
-  id: number;
+  slotId: number;
   position: string;
   playerName: string;
+  nflTeam: string | null;
   score: number;
+  projectedPoints: number;
 }
 
 export interface TeamStanding {
   teamId: string;
   teamName: string;
   totalScore: number;
+  totalProjectedPoints: number;
   roster: RosterSlotScore[];
 }
 
