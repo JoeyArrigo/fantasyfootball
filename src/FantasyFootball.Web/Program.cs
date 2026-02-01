@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddControllers();
 builder.Services.AddSignalR();
 
 // Configure EF Core with SQL Server
@@ -77,6 +78,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapRazorPages();
+app.MapControllers();
 app.MapHub<FantasyFootball.Web.Hubs.DraftHub>("/drafthub");
 app.MapHub<FantasyFootball.Web.Hubs.ScoreboardHub>("/scoreboardhub");
 
