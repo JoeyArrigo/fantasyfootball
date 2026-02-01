@@ -38,3 +38,11 @@ export class PositionBadgeComponent {
 export function getPositionColor(position: string): string {
   return POSITION_COLORS[position] ?? '#6c757d';
 }
+
+export function getPositionTint(position: string, opacity: number = 0.15): string {
+  const hex = POSITION_COLORS[position] ?? '#6c757d';
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+}

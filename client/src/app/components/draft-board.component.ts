@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, input, computed } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
-import { getPositionColor } from './position-badge.component';
+import { getPositionTint } from './position-badge.component';
 import type { TeamInfo, DraftPick } from '../services/draft.service';
 
 interface BoardCell {
@@ -44,12 +44,12 @@ interface BoardRow {
                   @for (cell of row.cells; track cell.pickNumber) {
                     <td class="pick-cell"
                         [class.current-pick]="isCurrentPick(cell.pickNumber)"
-                        [class.filled]="cell.pick !== null">
+                        [class.filled]="cell.pick !== null"
+                        [style.background-color]="cell.pick ? getPickTint(cell.pick) : null">
                       @if (cell.pick; as pick) {
                         <div class="pick-content">
-                          <span class="pick-name" [style.border-left-color]="getPickColor(pick)">
-                            {{ getPickName(pick) }}
-                          </span>
+                          <span class="pick-position">{{ getPickPosition(pick) }}</span>
+                          <span class="pick-name">{{ getPickName(pick) }}</span>
                         </div>
                       } @else {
                         <span class="pick-number">#{{ cell.pickNumber }}</span>
@@ -72,25 +72,26 @@ interface BoardRow {
     .draft-board {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.875rem;
     }
 
     .draft-board th,
     .draft-board td {
       border: 1px solid #e0e0e0;
-      padding: 0.5rem;
+      padding: 0.25rem 0.375rem;
       text-align: center;
     }
 
     .round-header {
-      width: 60px;
+      width: 40px;
       background-color: #f5f5f5;
+      font-size: 0.75rem;
     }
 
     .team-header {
-      min-width: 100px;
+      min-width: 110px;
       background-color: #f5f5f5;
       font-weight: 500;
+      font-size: 0.8rem;
     }
 
     .team-header.current-picker {
@@ -99,38 +100,43 @@ interface BoardRow {
 
     .round-cell {
       font-weight: 600;
+      font-size: 0.75rem;
       background-color: #fafafa;
     }
 
     .pick-cell {
-      min-width: 100px;
-      height: 50px;
+      min-width: 110px;
       vertical-align: middle;
     }
 
     .pick-cell.current-pick {
-      background-color: #fff3e0;
+      background-color: #fff3e0 !important;
       animation: pulse 1.5s infinite;
     }
 
-    .pick-cell.filled {
-      background-color: #fafafa;
-    }
-
     .pick-number {
-      color: #9e9e9e;
-      font-size: 0.75rem;
+      color: #bdbdbd;
+      font-size: 0.7rem;
     }
 
     .pick-content {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .pick-position {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      opacity: 0.7;
     }
 
     .pick-name {
-      font-size: 0.75rem;
-      padding-left: 0.5rem;
-      border-left: 3px solid #ccc;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.1;
     }
 
     @keyframes pulse {
@@ -190,14 +196,19 @@ export class DraftBoardComponent {
     return pickNumber === this.currentPick();
   }
 
-  getPickColor(pick: DraftPick): string {
-    if (pick.defenseTeam) return getPositionColor('DST');
-    if (pick.playerPosition) return getPositionColor(pick.playerPosition);
-    return '#ccc';
+  getPickTint(pick: DraftPick): string {
+    if (pick.defenseTeam) return getPositionTint('DST', 0.2);
+    if (pick.playerPosition) return getPositionTint(pick.playerPosition, 0.2);
+    return 'transparent';
+  }
+
+  getPickPosition(pick: DraftPick): string {
+    if (pick.defenseTeam) return 'DST';
+    return pick.playerPosition ?? '';
   }
 
   getPickName(pick: DraftPick): string {
-    if (pick.defenseTeam) return `${pick.defenseTeam} DEF`;
+    if (pick.defenseTeam) return pick.defenseTeam;
     return pick.playerName ?? '';
   }
 }
