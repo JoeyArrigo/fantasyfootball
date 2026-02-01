@@ -32,6 +32,17 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/";
     options.AccessDeniedPath = "/";
+    // Return 401 for API requests instead of redirecting
+    options.Events.OnRedirectToLogin = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = 401;
+            return Task.CompletedTask;
+        }
+        context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
 });
 
 // Register services
@@ -70,6 +81,16 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Serve Angular app from wwwroot/browser
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(
+        Path.Combine(app.Environment.WebRootPath, "browser")),
+    RequestPath = ""
+});
+
+// Also serve from wwwroot root for backward compatibility (css, js, etc.)
 app.UseStaticFiles();
 
 app.UseRouting();
@@ -81,5 +102,8 @@ app.MapRazorPages();
 app.MapControllers();
 app.MapHub<FantasyFootball.Web.Hubs.DraftHub>("/drafthub");
 app.MapHub<FantasyFootball.Web.Hubs.ScoreboardHub>("/scoreboardhub");
+
+// Fallback to Angular SPA for client-side routing
+app.MapFallbackToFile("browser/index.html");
 
 app.Run();

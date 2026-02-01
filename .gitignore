@@ -30,6 +30,11 @@ artifacts/
 # macOS
 .DS_Store
 
+# Angular build output (served from ASP.NET wwwroot)
+src/FantasyFootball.Web/wwwroot/browser/
+src/FantasyFootball.Web/wwwroot/3rdpartylicenses.txt
+src/FantasyFootball.Web/wwwroot/prerendered-routes.json
+
 # Environment
 *.env
 .env.*
