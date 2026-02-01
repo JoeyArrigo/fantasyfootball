@@ -65,7 +65,7 @@ const POSITIONS = ['ALL', 'QB', 'RB', 'WR', 'TE', 'FLEX', 'K', 'DST'] as const;
               <ng-container matColumnDef="action">
                 <th mat-header-cell *matHeaderCellDef></th>
                 <td mat-cell *matCellDef="let player">
-                  <button mat-flat-button color="primary" size="small"
+                  <button mat-stroked-button class="draft-btn"
                           [disabled]="!canPick()"
                           (click)="onDraftPlayer(player)">
                     Draft
@@ -98,7 +98,7 @@ const POSITIONS = ['ALL', 'QB', 'RB', 'WR', 'TE', 'FLEX', 'K', 'DST'] as const;
               <ng-container matColumnDef="action">
                 <th mat-header-cell *matHeaderCellDef></th>
                 <td mat-cell *matCellDef="let defense">
-                  <button mat-flat-button color="primary" size="small"
+                  <button mat-stroked-button class="draft-btn"
                           [disabled]="!canPick()"
                           (click)="onDraftDefense(defense)">
                     Draft
@@ -119,18 +119,39 @@ const POSITIONS = ['ALL', 'QB', 'RB', 'WR', 'TE', 'FLEX', 'K', 'DST'] as const;
       height: 100%;
     }
 
+    /* Mobile-first: compact styles */
     .position-filter {
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    :host ::ng-deep .position-filter .mat-button-toggle-label-content {
+      padding: 0 8px;
+      line-height: 28px;
+      font-size: 0.75rem;
     }
 
     .table-container {
       max-height: 500px;
       overflow-y: auto;
+      overflow-x: hidden;
     }
 
     .players-table, .defenses-table {
       width: 100%;
+    }
+
+    .players-table th, .players-table td,
+    .defenses-table th, .defenses-table td {
+      padding: 0.35rem 0.25rem;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .draft-btn {
+      font-size: 0.7rem;
+      line-height: 1.5;
+      padding: 2px 10px;
+      min-width: unset;
     }
 
     .divider {
@@ -142,8 +163,29 @@ const POSITIONS = ['ALL', 'QB', 'RB', 'WR', 'TE', 'FLEX', 'K', 'DST'] as const;
       font-size: 1rem;
     }
 
-    button[size="small"] {
-      transform: scale(0.85);
+    /* Desktop: larger styles */
+    @media (min-width: 768px) {
+      .position-filter {
+        margin-bottom: 1rem;
+      }
+
+      :host ::ng-deep .position-filter .mat-button-toggle-label-content {
+        padding: 0 12px;
+        line-height: 36px;
+        font-size: 0.875rem;
+      }
+
+      .players-table th, .players-table td,
+      .defenses-table th, .defenses-table td {
+        padding: 0.5rem;
+        font-size: 0.875rem;
+      }
+
+      .draft-btn {
+        font-size: 0.875rem;
+        line-height: 2;
+        padding: 0 16px;
+      }
     }
   `]
 })

@@ -19,13 +19,22 @@ const POSITION_COLORS: Record<string, string> = {
     </span>
   `,
   styles: [`
+    /* Mobile-first: compact */
     .badge {
       display: inline-block;
-      padding: 0.25rem 0.5rem;
+      padding: 0.125rem 0.375rem;
       border-radius: 4px;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 500;
       color: white;
+    }
+
+    /* Desktop: larger */
+    @media (min-width: 768px) {
+      .badge {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+      }
     }
   `]
 })

@@ -223,7 +223,7 @@ import { DraftBoardComponent } from '../components/draft-board.component';
 
     .draft-layout {
       display: grid;
-      grid-template-columns: minmax(300px, 400px) 1fr;
+      grid-template-columns: minmax(340px, 460px) 1fr;
       gap: 1rem;
     }
 
