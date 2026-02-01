@@ -6,13 +6,11 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AuthService } from '../services/auth.service';
-import { DraftService, Player, Defense, RosterSlot } from '../services/draft.service';
+import { DraftService, Player, Defense } from '../services/draft.service';
 import { PlayerListComponent } from '../components/player-list.component';
 import { RosterComponent } from '../components/roster.component';
 import { DraftBoardComponent } from '../components/draft-board.component';
-import { PositionSelectDialogComponent, PositionSelectDialogData } from '../components/position-select-dialog.component';
 
 @Component({
   selector: 'app-draft-page',
@@ -25,7 +23,6 @@ import { PositionSelectDialogComponent, PositionSelectDialogData } from '../comp
     MatListModule,
     MatIconModule,
     MatSnackBarModule,
-    MatDialogModule,
     PlayerListComponent,
     RosterComponent,
     DraftBoardComponent
@@ -257,7 +254,6 @@ export class DraftPage implements OnInit, OnDestroy {
   readonly draftService = inject(DraftService);
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
-  private readonly dialog = inject(MatDialog);
 
   readonly statusText = computed(() => {
     if (this.draftService.draftComplete()) return 'Draft Complete';
@@ -312,30 +308,11 @@ export class DraftPage implements OnInit, OnDestroy {
   }
 
   async onDraftPlayer(player: Player): Promise<void> {
-    const availableSlots = this.getAvailableSlotsForPlayer(player);
+    const slotPosition = this.getSlotForPlayer(player);
 
-    if (availableSlots.length === 0) {
+    if (!slotPosition) {
       this.snackBar.open('No roster slots available for this position', 'OK', { duration: 3000 });
       return;
-    }
-
-    let slotPosition: string;
-
-    if (availableSlots.length === 1) {
-      slotPosition = availableSlots[0];
-    } else {
-      // Show dialog to select slot
-      const dialogRef = this.dialog.open(PositionSelectDialogComponent, {
-        data: {
-          playerName: player.name,
-          playerPosition: player.position,
-          availableSlots
-        } as PositionSelectDialogData
-      });
-
-      const result = await dialogRef.afterClosed().toPromise();
-      if (!result) return;
-      slotPosition = result;
     }
 
     await this.draftService.makePick(player.id, slotPosition);
@@ -353,22 +330,21 @@ export class DraftPage implements OnInit, OnDestroy {
     await this.draftService.makeDefensePick(defense.id);
   }
 
-  private getAvailableSlotsForPlayer(player: Player): string[] {
+  private getSlotForPlayer(player: Player): string | null {
     const roster = this.draftService.myRoster();
     const filledPositions = new Set(roster.map(s => s.position));
-    const slots: string[] = [];
 
-    // Check if the player's natural position is available
+    // Priority 1: Player's natural position
     if (!filledPositions.has(player.position)) {
-      slots.push(player.position);
+      return player.position;
     }
 
-    // Check FLEX eligibility (RB, WR, TE can fill FLEX)
+    // Priority 2: FLEX slot for eligible positions (RB, WR, TE)
     if (['RB', 'WR', 'TE'].includes(player.position) && !filledPositions.has('FLEX')) {
-      slots.push('FLEX');
+      return 'FLEX';
     }
 
-    return slots;
+    return null;
   }
 
   private getMyPickNumbers(): number[] {
