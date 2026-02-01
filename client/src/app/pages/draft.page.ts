@@ -3,11 +3,16 @@ import { Router, RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatChipsModule } from '@angular/material/chips';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AuthService } from '../services/auth.service';
-import { DraftService } from '../services/draft.service';
+import { DraftService, Player, Defense, RosterSlot } from '../services/draft.service';
+import { PlayerListComponent } from '../components/player-list.component';
+import { RosterComponent } from '../components/roster.component';
+import { DraftBoardComponent } from '../components/draft-board.component';
+import { PositionSelectDialogComponent, PositionSelectDialogData } from '../components/position-select-dialog.component';
 
 @Component({
   selector: 'app-draft-page',
@@ -17,9 +22,13 @@ import { DraftService } from '../services/draft.service';
     MatCardModule,
     MatButtonModule,
     MatProgressSpinnerModule,
-    MatChipsModule,
     MatListModule,
-    MatIconModule
+    MatIconModule,
+    MatSnackBarModule,
+    MatDialogModule,
+    PlayerListComponent,
+    RosterComponent,
+    DraftBoardComponent
   ],
   template: `
     <div class="page-container">
@@ -33,6 +42,9 @@ import { DraftService } from '../services/draft.service';
           <span class="status-chip" [class]="statusClass()">
             {{ statusText() }}
           </span>
+          @if (pickInfo(); as info) {
+            <span class="pick-info">{{ info }}</span>
+          }
         </div>
         <div class="header-right">
           <button mat-stroked-button (click)="logout()">Logout</button>
@@ -92,9 +104,31 @@ import { DraftService } from '../services/draft.service';
             </mat-card>
           }
 
-          <div class="draft-content">
-            <!-- Player list, roster, draft board will be added in next steps -->
-            <p>Draft UI coming in next steps...</p>
+          <div class="draft-layout" [class.draft-complete]="draftService.draftComplete()">
+            <!-- Left: Available Players (hidden when complete) -->
+            @if (!draftService.draftComplete()) {
+              <div class="players-panel">
+                <app-player-list
+                  [players]="draftService.availablePlayers()"
+                  [defenses]="draftService.availableDefenses()"
+                  [canPick]="draftService.isMyTurn()"
+                  (draftPlayer)="onDraftPlayer($event)"
+                  (draftDefense)="onDraftDefense($event)" />
+              </div>
+            }
+
+            <!-- Right: Roster & Board -->
+            <div class="roster-board-panel">
+              <app-roster [roster]="draftService.myRoster()" />
+
+              @if (draftService.league()?.teams; as teams) {
+                <app-draft-board
+                  [teams]="teams"
+                  [picks]="draftService.allPicks()"
+                  [currentPick]="draftService.league()?.currentPick ?? 1"
+                  [currentPickerTeamId]="draftService.currentPickerTeamId()" />
+              }
+            </div>
           </div>
         }
       }
@@ -154,6 +188,11 @@ import { DraftService } from '../services/draft.service';
       color: #1565c0;
     }
 
+    .pick-info {
+      font-size: 0.875rem;
+      color: #666;
+    }
+
     .loading-container {
       display: flex;
       flex-direction: column;
@@ -185,10 +224,31 @@ import { DraftService } from '../services/draft.service';
       background-color: #e8f5e9;
     }
 
-    .draft-content {
-      display: flex;
+    .draft-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 400px) 1fr;
       gap: 1rem;
-      flex-wrap: wrap;
+    }
+
+    .draft-layout.draft-complete {
+      grid-template-columns: 1fr;
+    }
+
+    .players-panel {
+      min-width: 0;
+    }
+
+    .roster-board-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    @media (max-width: 900px) {
+      .draft-layout {
+        grid-template-columns: 1fr;
+      }
     }
   `]
 })
@@ -196,6 +256,8 @@ export class DraftPage implements OnInit, OnDestroy {
   readonly authService = inject(AuthService);
   readonly draftService = inject(DraftService);
   private readonly router = inject(Router);
+  private readonly snackBar = inject(MatSnackBar);
+  private readonly dialog = inject(MatDialog);
 
   readonly statusText = computed(() => {
     if (this.draftService.draftComplete()) return 'Draft Complete';
@@ -207,6 +269,25 @@ export class DraftPage implements OnInit, OnDestroy {
     if (this.draftService.draftComplete()) return 'complete';
     if (this.draftService.draftStarted()) return 'in-progress';
     return 'waiting';
+  });
+
+  readonly pickInfo = computed(() => {
+    if (!this.draftService.draftStarted() || this.draftService.draftComplete()) {
+      return null;
+    }
+
+    if (this.draftService.isMyTurn()) {
+      return "It's your turn!";
+    }
+
+    const currentPick = this.draftService.league()?.currentPick ?? 0;
+    const myPicks = this.getMyPickNumbers();
+    const nextPick = myPicks.find(p => p > currentPick);
+
+    if (nextPick) {
+      return `${nextPick - currentPick} picks until your turn`;
+    }
+    return null;
   });
 
   async ngOnInit(): Promise<void> {
@@ -228,5 +309,84 @@ export class DraftPage implements OnInit, OnDestroy {
   async logout(): Promise<void> {
     await this.authService.logout();
     this.router.navigate(['/']);
+  }
+
+  async onDraftPlayer(player: Player): Promise<void> {
+    const availableSlots = this.getAvailableSlotsForPlayer(player);
+
+    if (availableSlots.length === 0) {
+      this.snackBar.open('No roster slots available for this position', 'OK', { duration: 3000 });
+      return;
+    }
+
+    let slotPosition: string;
+
+    if (availableSlots.length === 1) {
+      slotPosition = availableSlots[0];
+    } else {
+      // Show dialog to select slot
+      const dialogRef = this.dialog.open(PositionSelectDialogComponent, {
+        data: {
+          playerName: player.name,
+          playerPosition: player.position,
+          availableSlots
+        } as PositionSelectDialogData
+      });
+
+      const result = await dialogRef.afterClosed().toPromise();
+      if (!result) return;
+      slotPosition = result;
+    }
+
+    await this.draftService.makePick(player.id, slotPosition);
+  }
+
+  async onDraftDefense(defense: Defense): Promise<void> {
+    const roster = this.draftService.myRoster();
+    const hasDst = roster.some(s => s.position === 'DST');
+
+    if (hasDst) {
+      this.snackBar.open('You already have a defense', 'OK', { duration: 3000 });
+      return;
+    }
+
+    await this.draftService.makeDefensePick(defense.id);
+  }
+
+  private getAvailableSlotsForPlayer(player: Player): string[] {
+    const roster = this.draftService.myRoster();
+    const filledPositions = new Set(roster.map(s => s.position));
+    const slots: string[] = [];
+
+    // Check if the player's natural position is available
+    if (!filledPositions.has(player.position)) {
+      slots.push(player.position);
+    }
+
+    // Check FLEX eligibility (RB, WR, TE can fill FLEX)
+    if (['RB', 'WR', 'TE'].includes(player.position) && !filledPositions.has('FLEX')) {
+      slots.push('FLEX');
+    }
+
+    return slots;
+  }
+
+  private getMyPickNumbers(): number[] {
+    const team = this.draftService.currentTeam();
+    const league = this.draftService.league();
+    if (!team || !league) return [];
+
+    const teamCount = league.teams.length;
+    const picks: number[] = [];
+
+    for (let round = 1; round <= 7; round++) {
+      const isReverseRound = round % 2 === 0;
+      const basePickInRound = isReverseRound
+        ? (teamCount - team.draftPosition + 1)
+        : team.draftPosition;
+      picks.push((round - 1) * teamCount + basePickInRound);
+    }
+
+    return picks;
   }
 }
