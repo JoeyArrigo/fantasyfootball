@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy, inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, OnDestroy, effect, computed } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -248,21 +249,25 @@ import { PositionBadgeComponent } from '../components/position-badge.component';
     }
   `]
 })
-export class ScoreboardPage implements OnInit, OnDestroy {
+export class ScoreboardPage implements OnDestroy {
   readonly scoreboardService = inject(ScoreboardService);
   private readonly route = inject(ActivatedRoute);
 
   readonly standingsColumns = ['rank', 'team', 'score'];
   readonly rosterColumns = ['position', 'player', 'team', 'projected', 'score'];
 
-  private leagueId: number | null = null;
+  private readonly queryParams = toSignal(this.route.queryParams);
+  private readonly leagueId = computed(() => {
+    const params = this.queryParams();
+    const id = params?.['leagueId'];
+    return id ? parseInt(id, 10) : null;
+  });
 
-  ngOnInit(): void {
-    this.route.queryParams.subscribe(params => {
-      const leagueId = params['leagueId'];
+  constructor() {
+    effect(() => {
+      const leagueId = this.leagueId();
       if (leagueId) {
-        this.leagueId = parseInt(leagueId, 10);
-        this.scoreboardService.connect(this.leagueId);
+        this.scoreboardService.connect(leagueId);
       }
     });
   }
