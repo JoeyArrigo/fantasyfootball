@@ -57,12 +57,15 @@ public class ScoreboardHub : Hub
                 slot.Id,
                 slot.Position.ToString(),
                 slot.NflPlayer?.Name ?? (slot.NflDefense != null ? $"{slot.NflDefense.NflTeam} DST" : "Empty"),
-                slot.NflPlayer?.FantasyPoints ?? slot.NflDefense?.FantasyPoints ?? 0m
+                slot.NflPlayer?.NflTeam.ToString() ?? slot.NflDefense?.NflTeam.ToString(),
+                slot.NflPlayer?.FantasyPoints ?? slot.NflDefense?.FantasyPoints ?? 0m,
+                slot.NflPlayer?.ProjectedPoints ?? slot.NflDefense?.ProjectedPoints ?? 0m
             )).ToList();
 
             var totalScore = roster.Sum(r => r.score);
+            var totalProjectedPoints = roster.Sum(r => r.projectedPoints);
 
-            standings.Add(new TeamStandingDto(team.Id, team.UserName ?? "Unknown", totalScore, roster));
+            standings.Add(new TeamStandingDto(team.Id, team.UserName ?? "Unknown", totalScore, totalProjectedPoints, roster));
         }
 
         // Sort by score descending

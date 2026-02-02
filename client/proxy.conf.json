@@ -1,0 +1,17 @@
+{
+  "/api": {
+    "target": "http://localhost:5227",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/drafthub": {
+    "target": "http://localhost:5227",
+    "secure": false,
+    "ws": true
+  },
+  "/scoreboardhub": {
+    "target": "http://localhost:5227",
+    "secure": false,
+    "ws": true
+  }
+}
