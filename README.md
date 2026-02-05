@@ -14,7 +14,7 @@ The idea behind this app was to build something I could play with my out-of-stat
 ## Tech Stack
 
 - .NET 8 / ASP.NET Core
-- Razor Pages
+- Angular 21 with Angular Material
 - Entity Framework Core with SQL Server
 - SignalR for real-time communication
 - ASP.NET Core Identity for authentication
@@ -26,6 +26,7 @@ The idea behind this app was to build something I could play with my out-of-stat
 ### Prerequisites
 
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [Node.js 20+](https://nodejs.org/) (for the Angular frontend)
 - SQL Server (local or Azure SQL)
 - SportsRadar API key (optional, for live scoring)
 
@@ -49,18 +50,30 @@ The idea behind this app was to build something I could play with my out-of-stat
    ```
    Or set it in `appsettings.json` under `LiveScoring:ApiKey`.
 
-4. Apply database migrations:
+4. Install Angular dependencies:
+   ```bash
+   cd client
+   npm install
+   ```
+
+5. Apply database migrations:
    ```bash
    dotnet ef database update --project src/FantasyFootball.Web
    ```
 
 ### Running the Application
 
+Run both the backend and the Angular dev server:
+
 ```bash
+# Terminal 1 - Backend API
 dotnet run --project src/FantasyFootball.Web
+
+# Terminal 2 - Angular dev server (proxies API requests to backend)
+cd client && npm start
 ```
 
-The application will be available at `https://localhost:5001` (or the port shown in console output).
+Production builds and deployment are handled by GitHub Actions on push to `main`.
 
 ## Testing
 
@@ -101,17 +114,24 @@ az webapp up --name your-app-name --resource-group your-rg --runtime "DOTNETCORE
 ## Project Structure
 
 ```
-src/FantasyFootball.Web/
-├── Configuration/     # Options classes for configuration
-├── Data/              # EF Core DbContext
-├── Hubs/              # SignalR hubs (Draft, Scoreboard)
-├── Models/            # Entity models and DTOs
-├── Pages/             # Razor Pages
-├── Services/          # Business logic services
-└── wwwroot/           # Static assets
+client/                            # Angular 21 SPA
+├── src/app/
+│   ├── pages/                     # Page components (index, draft, scoreboard)
+│   ├── components/                # Reusable UI components
+│   ├── services/                  # API & SignalR services
+│   └── guards/                    # Auth guard
+└── proxy.conf.json                # Dev server proxy to backend
 
-tests/FantasyFootball.Tests/
-└── Services/          # Unit tests for services
+src/FantasyFootball.Web/
+├── Configuration/                 # Options classes
+├── Controllers/                   # API endpoints (Auth, Draft)
+├── Data/                          # EF Core DbContext & migrations
+├── Hubs/                          # SignalR hubs (Draft, Scoreboard)
+├── Models/                        # Entity models and DTOs
+├── Services/                      # Business logic services
+└── wwwroot/                       # Angular build output (served in production)
+
+tests/FantasyFootball.Tests/       # xUnit tests for draft and scoring logic
 ```
 
 ## Possible Enhancements
@@ -131,9 +151,7 @@ tests/FantasyFootball.Tests/
 
 ### Features
 
-- Support for weeks other that 2025/2026 Conference Championship Weekend.
+- Support for weeks other than 2025/2026 Conference Championship Weekend.
 - Support for leagues with different team counts (currently optimized for 4 teams)
-- Modern JS frontend (Angular) 
-- Mobile-responsive UI improvements
 - Sort team rosters by player position (instead of draft order)
 - Optional filter for draft available players list that hides players if there are no open roster spots for their position.
